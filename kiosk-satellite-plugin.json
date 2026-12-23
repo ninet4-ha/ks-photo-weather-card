@@ -1,7 +1,7 @@
 {
   "id": "custom.photo-weather",
   "name": "Photo Weather Card",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "minAppVersion": "2026.12.10",
   "dashboard": {
     "cards": [
