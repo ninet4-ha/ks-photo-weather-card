@@ -3,7 +3,7 @@
   "apiVersion": 1,
   "id": "custom-photo-weather",
   "name": "Photo Weather Card",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.10",
   "description": "Custom weather dashboard card with condition photography, OpenWeatherMap metrics, and AI weather summaries.",
@@ -23,30 +23,30 @@
         "settings": [
           {
             "key": "entity",
-            "name": "Weather Entity",
+            "title": "Weather Entity",
             "type": "entity",
-            "domain": "weather",
+            "domains": ["weather"],
             "default": "weather.openweathermap"
           },
           {
             "key": "weather_code",
-            "name": "Weather Code Sensor",
+            "title": "Weather Code Sensor",
             "type": "entity",
-            "domain": "sensor",
+            "domains": ["sensor"],
             "default": "sensor.openweathermap_weather_code"
           },
           {
             "key": "uv_index",
-            "name": "UV Index Sensor",
+            "title": "UV Index Sensor",
             "type": "entity",
-            "domain": "sensor",
+            "domains": ["sensor"],
             "default": "sensor.openweathermap_uv_index"
           },
           {
             "key": "ai_summary",
-            "name": "AI Weather Summary Sensor",
+            "title": "AI Weather Summary Sensor",
             "type": "entity",
-            "domain": "sensor",
+            "domains": ["sensor"],
             "default": "sensor.owm_weather_assistant_summary"
           }
         ]
