@@ -36,11 +36,18 @@
           "type": "column",
           "width": "100%",
           "aspect": 1.78,
-          "padding": 16,
           "children": [
+            {
+              "type": "box",
+              "height": "=config.overlay_pad_y"
+            },
             {
               "type": "row",
               "children": [
+                {
+                  "type": "box",
+                  "width": "=config.overlay_pad_x"
+                },
                 {
                   "type": "text",
                   "text": "=time(now.iso)",
@@ -118,6 +125,10 @@
                       "size": "=config.feels_size"
                     }
                   ]
+                },
+                {
+                  "type": "box",
+                  "width": "=config.overlay_pad_x"
                 }
               ]
             },
@@ -129,6 +140,10 @@
               "type": "row",
               "align": "end",
               "children": [
+                {
+                  "type": "box",
+                  "width": "=config.overlay_pad_x"
+                },
                 {
                   "type": "text",
                   "text": "=time(now.iso)",
@@ -206,8 +221,16 @@
                       "size": "=config.feels_size"
                     }
                   ]
+                },
+                {
+                  "type": "box",
+                  "width": "=config.overlay_pad_x"
                 }
               ]
+            },
+            {
+              "type": "box",
+              "height": "=config.overlay_pad_y"
             }
           ]
         }
