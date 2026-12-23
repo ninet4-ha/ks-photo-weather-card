@@ -30,7 +30,7 @@ jobs:
           with zipfile.ZipFile(zip_name, "w", zipfile.ZIP_DEFLATED) as zf:
               zf.write("kiosk-satellite-plugin.json", "kiosk-satellite-plugin.json")
               zf.write("LICENSE", "LICENSE")
-              zf.write("cards/photo-weather.json", "cards/photo-weather.json")
+              zf.write("cards/photo-weather.json", "assets/cards/photo-weather.json")
 
           with open(zip_name, "rb") as f:
               digest = hashlib.sha256(f.read()).hexdigest()
