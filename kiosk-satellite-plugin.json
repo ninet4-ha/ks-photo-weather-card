@@ -1,8 +1,12 @@
 {
   "id": "custom.photo-weather",
   "name": "Photo Weather Card",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "minAppVersion": "2026.12.10",
+  "description": "Custom weather dashboard card with condition photography, OpenWeatherMap metrics, and AI weather summaries.",
+  "author": "Custom",
+  "license": "MIT",
+  "capabilities": [],
   "dashboard": {
     "cards": [
       {
@@ -36,8 +40,8 @@
             "default": "sensor.openweathermap_uv_index"
           },
           {
-            "key": "summary_sensor",
-            "name": "Weather Assistant Summary Sensor",
+            "key": "ai_summary",
+            "name": "AI Weather Summary Sensor",
             "type": "entity",
             "domain": "sensor",
             "default": "sensor.owm_weather_assistant_summary"
