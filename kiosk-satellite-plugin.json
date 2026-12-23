@@ -3,10 +3,10 @@
   "apiVersion": 1,
   "id": "custom-photo-weather",
   "name": "Photo Weather Card",
-  "version": "0.1.21",
+  "version": "0.2.0",
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.10",
-  "description": "Custom weather dashboard card with condition photography, OpenWeatherMap metrics, and AI weather summaries.",
+  "description": "Wide 12x5 weather card with layered background photography, a weather-reactive penguin sprite, large clock, and a 3x2 metric grid.",
   "author": "Custom",
   "license": "MIT",
   "capabilities": [
@@ -19,8 +19,8 @@
         "name": "Photo Weather",
         "template": "cards/photo-weather.json",
         "size": {
-          "columns": 6,
-          "rows": "auto"
+          "columns": 12,
+          "rows": 5
         },
         "settings": [
           {
@@ -54,165 +54,49 @@
             ]
           },
           {
-            "key": "ai_summary",
-            "type": "entity",
-            "name": "AI Weather Summary Sensor",
-            "domains": [
-              "sensor"
-            ]
-          },
-          {
-            "key": "overlay_pad_x",
+            "key": "penguin_size",
             "type": "number",
-            "name": "Overlay Left/Right Padding",
-            "min": 0,
-            "max": 48,
-            "step": 2,
-            "default": 18
-          },
-          {
-            "key": "overlay_pad_y",
-            "type": "number",
-            "name": "Overlay Top/Bottom Padding",
-            "min": 0,
-            "max": 48,
-            "step": 2,
-            "default": 16
-          },
-          {
-            "key": "clock_pos",
-            "type": "select",
-            "name": "Clock Corner",
-            "options": [
-              {
-                "value": "top-right",
-                "label": "Top Right"
-              },
-              {
-                "value": "top-left",
-                "label": "Top Left"
-              },
-              {
-                "value": "bottom-right",
-                "label": "Bottom Right"
-              },
-              {
-                "value": "bottom-left",
-                "label": "Bottom Left"
-              }
-            ],
-            "default": "top-right"
+            "name": "Penguin Size (px)",
+            "min": 48,
+            "max": 240,
+            "step": 4,
+            "default": 136
           },
           {
             "key": "clock_size",
             "type": "number",
             "name": "Clock Font Size",
-            "min": 8,
-            "max": 96,
-            "step": 1,
-            "default": 16
-          },
-          {
-            "key": "temp_pos",
-            "type": "select",
-            "name": "Temperature Corner",
-            "options": [
-              {
-                "value": "bottom-left",
-                "label": "Bottom Left"
-              },
-              {
-                "value": "top-left",
-                "label": "Top Left"
-              },
-              {
-                "value": "bottom-right",
-                "label": "Bottom Right"
-              },
-              {
-                "value": "top-right",
-                "label": "Top Right"
-              }
-            ],
-            "default": "bottom-left"
-          },
-          {
-            "key": "temp_size",
-            "type": "number",
-            "name": "Temperature Font Size",
-            "min": 8,
-            "max": 96,
-            "step": 1,
-            "default": 54
-          },
-          {
-            "key": "cond_pos",
-            "type": "select",
-            "name": "Condition Corner",
-            "options": [
-              {
-                "value": "bottom-right",
-                "label": "Bottom Right"
-              },
-              {
-                "value": "bottom-left",
-                "label": "Bottom Left"
-              },
-              {
-                "value": "top-right",
-                "label": "Top Right"
-              },
-              {
-                "value": "top-left",
-                "label": "Top Left"
-              }
-            ],
-            "default": "bottom-right"
+            "min": 16,
+            "max": 120,
+            "step": 2,
+            "default": 68
           },
           {
             "key": "cond_size",
             "type": "number",
-            "name": "Condition Font Size",
-            "min": 8,
-            "max": 96,
+            "name": "Condition & Temp Font Size",
+            "min": 12,
+            "max": 48,
             "step": 1,
-            "default": 20
-          },
-          {
-            "key": "feels_size",
-            "type": "number",
-            "name": "Feels Like Font Size",
-            "min": 8,
-            "max": 96,
-            "step": 1,
-            "default": 14
+            "default": 22
           },
           {
             "key": "tile_label_size",
             "type": "number",
             "name": "Sensor Label Size",
             "min": 8,
-            "max": 48,
+            "max": 32,
             "step": 1,
-            "default": 12
+            "default": 13
           },
           {
             "key": "tile_val_size",
             "type": "number",
             "name": "Sensor Value Size",
-            "min": 8,
-            "max": 48,
+            "min": 10,
+            "max": 40,
             "step": 1,
-            "default": 14
-          },
-          {
-            "key": "summary_size",
-            "type": "number",
-            "name": "AI Summary Font Size",
-            "min": 8,
-            "max": 48,
-            "step": 1,
-            "default": 13
+            "default": 17
           }
         ]
       }
