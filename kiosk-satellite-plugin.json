@@ -3,10 +3,10 @@
   "apiVersion": 1,
   "id": "custom-photo-weather",
   "name": "Photo Weather Card",
-  "version": "0.2.0",
+  "version": "0.2.2",
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.10",
-  "description": "Wide 12x5 weather card with layered background photography, a weather-reactive penguin sprite, large clock, and a 3x2 metric grid.",
+  "description": "Custom 12x5 weather card with static top hero and padded 3x2 metric grid.",
   "author": "Custom",
   "license": "MIT",
   "capabilities": [
@@ -52,51 +52,6 @@
             "domains": [
               "sensor"
             ]
-          },
-          {
-            "key": "penguin_size",
-            "type": "number",
-            "name": "Penguin Size (px)",
-            "min": 48,
-            "max": 240,
-            "step": 4,
-            "default": 136
-          },
-          {
-            "key": "clock_size",
-            "type": "number",
-            "name": "Clock Font Size",
-            "min": 16,
-            "max": 120,
-            "step": 2,
-            "default": 68
-          },
-          {
-            "key": "cond_size",
-            "type": "number",
-            "name": "Condition & Temp Font Size",
-            "min": 12,
-            "max": 48,
-            "step": 1,
-            "default": 22
-          },
-          {
-            "key": "tile_label_size",
-            "type": "number",
-            "name": "Sensor Label Size",
-            "min": 8,
-            "max": 32,
-            "step": 1,
-            "default": 13
-          },
-          {
-            "key": "tile_val_size",
-            "type": "number",
-            "name": "Sensor Value Size",
-            "min": 10,
-            "max": 40,
-            "step": 1,
-            "default": 17
           }
         ]
       }
