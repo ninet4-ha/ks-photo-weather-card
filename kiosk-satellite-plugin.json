@@ -22,6 +22,12 @@
         },
         "settings": [
           {
+            "key": "ha_url",
+            "type": "text",
+            "name": "Home Assistant URL",
+            "default": "http://homeassistant.local:8123"
+          },
+          {
             "key": "entity",
             "type": "entity",
             "name": "Weather Entity",
