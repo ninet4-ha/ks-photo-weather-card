@@ -3,7 +3,7 @@
   "apiVersion": 1,
   "id": "custom-photo-weather",
   "name": "Photo Weather Card",
-  "version": "0.1.17",
+  "version": "0.1.18",
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.10",
   "description": "Custom weather dashboard card with condition photography, OpenWeatherMap metrics, and AI weather summaries.",
@@ -62,13 +62,22 @@
             ]
           },
           {
-            "key": "hero_height",
+            "key": "overlay_pad_x",
             "type": "number",
-            "name": "Image Height (px)",
-            "min": 140,
-            "max": 480,
-            "step": 10,
-            "default": 240
+            "name": "Overlay Left/Right Padding",
+            "min": 0,
+            "max": 48,
+            "step": 2,
+            "default": 18
+          },
+          {
+            "key": "overlay_pad_y",
+            "type": "number",
+            "name": "Overlay Top/Bottom Padding",
+            "min": 0,
+            "max": 48,
+            "step": 2,
+            "default": 16
           },
           {
             "key": "clock_pos",
@@ -98,10 +107,10 @@
             "key": "clock_size",
             "type": "number",
             "name": "Clock Font Size",
-            "min": 10,
-            "max": 36,
+            "min": 8,
+            "max": 96,
             "step": 1,
-            "default": 15
+            "default": 16
           },
           {
             "key": "temp_pos",
@@ -131,10 +140,10 @@
             "key": "temp_size",
             "type": "number",
             "name": "Temperature Font Size",
-            "min": 28,
+            "min": 8,
             "max": 96,
-            "step": 2,
-            "default": 56
+            "step": 1,
+            "default": 54
           },
           {
             "key": "cond_pos",
@@ -164,8 +173,8 @@
             "key": "cond_size",
             "type": "number",
             "name": "Condition Font Size",
-            "min": 12,
-            "max": 40,
+            "min": 8,
+            "max": 96,
             "step": 1,
             "default": 20
           },
@@ -173,8 +182,8 @@
             "key": "feels_size",
             "type": "number",
             "name": "Feels Like Font Size",
-            "min": 10,
-            "max": 28,
+            "min": 8,
+            "max": 96,
             "step": 1,
             "default": 14
           },
@@ -182,8 +191,8 @@
             "key": "tile_label_size",
             "type": "number",
             "name": "Sensor Label Size",
-            "min": 9,
-            "max": 22,
+            "min": 8,
+            "max": 48,
             "step": 1,
             "default": 12
           },
@@ -191,17 +200,17 @@
             "key": "tile_val_size",
             "type": "number",
             "name": "Sensor Value Size",
-            "min": 10,
-            "max": 26,
+            "min": 8,
+            "max": 48,
             "step": 1,
-            "default": 13
+            "default": 14
           },
           {
             "key": "summary_size",
             "type": "number",
             "name": "AI Summary Font Size",
-            "min": 10,
-            "max": 24,
+            "min": 8,
+            "max": 48,
             "step": 1,
             "default": 13
           }
