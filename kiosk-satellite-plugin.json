@@ -3,10 +3,10 @@
   "apiVersion": 1,
   "id": "custom-photo-weather",
   "name": "Photo Weather Card",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.10",
-  "description": "Custom 12x5 weather card with static top hero and padded 3x2 metric grid.",
+  "description": "Wide 12x5 weather card with layered background photography, a weather-reactive penguin sprite, large clock, and a 3x2 metric grid.",
   "author": "Custom",
   "license": "MIT",
   "capabilities": [
