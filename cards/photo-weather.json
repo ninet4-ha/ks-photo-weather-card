@@ -5,12 +5,12 @@
   "children": [
     {
       "type": "stack",
-      "height": 240,
+      "height": "=config.hero_height",
       "radius": 18,
       "children": [
         {
           "type": "image",
-          "src": "=config.ha_url + '/local/weather/' + (num(state(config.weather_code)) == 800 ? (entity.state == 'clear-night' ? 'clear-night' : 'clear-day') : (num(state(config.weather_code)) >= 801 && num(state(config.weather_code)) <= 802 ? 'few-clouds' : (num(state(config.weather_code)) >= 803 ? 'overcast' : (num(state(config.weather_code)) >= 700 ? 'fog' : (num(state(config.weather_code)) == 511 || (num(state(config.weather_code)) >= 611 && num(state(config.weather_code)) <= 616) ? 'sleet' : (num(state(config.weather_code)) >= 600 ? 'snow' : (num(state(config.weather_code)) >= 502 && num(state(config.weather_code)) != 520 && num(state(config.weather_code)) != 521 ? 'heavy-rain' : (num(state(config.weather_code)) == 501 || num(state(config.weather_code)) == 521 ? 'rain' : (num(state(config.weather_code)) >= 300 ? 'drizzle' : (num(state(config.weather_code)) >= 200 ? 'thunderstorm' : 'overcast')))))))))) + '.jpg'",
+          "src": "=config.ha_url + '/local/weather/' + (num(state(config.weather_code)) == 800 ? (entity.state == 'clear-night' ? 'clear-night' : 'clear-day') : (num(state(config.weather_code)) >= 801 && num(state(config.weather_code)) <= 802 ? 'few-clouds' : (num(state(config.weather_code)) >= 803 ? 'overcast' : (num(state(config.weather_code)) >= 700 ? 'fog' : (num(state(config.weather_code)) == 511 || (num(state(config.weather_code)) >= 611 && num(state(config.weather_code)) <= 616) ? 'sleet' : (num(state(config.weather_code)) >= 600 ? 'snow' : (num(state(config.weather_code)) >= 502 && num(state(config.weather_code)) != 520 && num(state(config.weather_code)) != 521 ? 'heavy-rain' : ((num(state(config.weather_code)) >= 500 && num(state(config.weather_code)) <= 501) || num(state(config.weather_code)) == 521 ? 'rain' : (num(state(config.weather_code)) >= 300 ? 'drizzle' : (num(state(config.weather_code)) >= 200 ? 'thunderstorm' : 'overcast')))))))))) + '.jpg'",
           "fit": "cover",
           "radius": 18
         },
@@ -31,45 +31,51 @@
           "type": "text",
           "text": "=time(now.iso)",
           "color": "#FFFFFF",
-          "size": 15,
+          "size": "=config.clock_size",
           "weight": "medium",
           "position": {
-            "top": 14,
-            "right": 16
+            "top": "=config.clock_pos == 'top-left' || config.clock_pos == 'top-right' ? 14 : null",
+            "bottom": "=config.clock_pos == 'bottom-left' || config.clock_pos == 'bottom-right' ? 14 : null",
+            "left": "=config.clock_pos == 'top-left' || config.clock_pos == 'bottom-left' ? 16 : null",
+            "right": "=config.clock_pos == 'top-right' || config.clock_pos == 'bottom-right' ? 16 : null"
           }
         },
         {
           "type": "text",
-          "text": "=round(entity.attributes.temperature) + '\u00b0'",
+          "text": "=round(entity.attributes.temperature) + '°'",
           "color": "#FFFFFF",
-          "size": 56,
+          "size": "=config.temp_size",
           "weight": "bold",
           "position": {
-            "bottom": 12,
-            "left": 18
+            "top": "=config.temp_pos == 'top-left' || config.temp_pos == 'top-right' ? 12 : null",
+            "bottom": "=config.temp_pos == 'bottom-left' || config.temp_pos == 'bottom-right' ? 12 : null",
+            "left": "=config.temp_pos == 'top-left' || config.temp_pos == 'bottom-left' ? 18 : null",
+            "right": "=config.temp_pos == 'top-right' || config.temp_pos == 'bottom-right' ? 18 : null"
           }
         },
         {
           "type": "column",
-          "align": "end",
+          "align": "=config.cond_pos == 'top-left' || config.cond_pos == 'bottom-left' ? 'start' : 'end'",
           "gap": 2,
           "position": {
-            "bottom": 16,
-            "right": 18
+            "top": "=config.cond_pos == 'top-left' || config.cond_pos == 'top-right' ? 16 : null",
+            "bottom": "=config.cond_pos == 'bottom-left' || config.cond_pos == 'bottom-right' ? 16 : null",
+            "left": "=config.cond_pos == 'top-left' || config.cond_pos == 'bottom-left' ? 18 : null",
+            "right": "=config.cond_pos == 'top-right' || config.cond_pos == 'bottom-right' ? 18 : null"
           },
           "children": [
             {
               "type": "text",
               "text": "=entity.text",
               "color": "#FFFFFF",
-              "size": 20,
+              "size": "=config.cond_size",
               "weight": "semibold"
             },
             {
               "type": "text",
-              "text": "='Feels like ' + round(entity.attributes.apparent_temperature) + '\u00b0'",
+              "text": "='Feels like ' + round(entity.attributes.apparent_temperature) + '°'",
               "color": "#E2E8F0",
-              "size": 14
+              "size": "=config.feels_size"
             }
           ]
         }
@@ -99,13 +105,13 @@
                     {
                       "type": "icon",
                       "icon": "mdi:weather-windy",
-                      "size": 15,
+                      "size": "=config.tile_label_size + 3",
                       "color": "#CBD5E1"
                     },
                     {
                       "type": "text",
                       "text": "Wind",
-                      "size": 12,
+                      "size": "=config.tile_label_size",
                       "color": "#CBD5E1"
                     }
                   ]
@@ -113,7 +119,7 @@
                 {
                   "type": "text",
                   "text": "=round(entity.attributes.wind_speed, 1) + ' mph ' + ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'][round((entity.attributes.wind_bearing % 360) / 22.5) % 16]",
-                  "size": 13,
+                  "size": "=config.tile_val_size",
                   "weight": "semibold",
                   "color": "#F8FAFC"
                 }
@@ -141,13 +147,13 @@
                     {
                       "type": "icon",
                       "icon": "mdi:water-outline",
-                      "size": 15,
+                      "size": "=config.tile_label_size + 3",
                       "color": "#CBD5E1"
                     },
                     {
                       "type": "text",
                       "text": "Humidity",
-                      "size": 12,
+                      "size": "=config.tile_label_size",
                       "color": "#CBD5E1"
                     }
                   ]
@@ -155,7 +161,7 @@
                 {
                   "type": "text",
                   "text": "=round(entity.attributes.humidity) + '%'",
-                  "size": 13,
+                  "size": "=config.tile_val_size",
                   "weight": "semibold",
                   "color": "#F8FAFC"
                 }
@@ -183,13 +189,13 @@
                     {
                       "type": "icon",
                       "icon": "mdi:eye-outline",
-                      "size": 15,
+                      "size": "=config.tile_label_size + 3",
                       "color": "#CBD5E1"
                     },
                     {
                       "type": "text",
                       "text": "Visibility",
-                      "size": 12,
+                      "size": "=config.tile_label_size",
                       "color": "#CBD5E1"
                     }
                   ]
@@ -197,7 +203,7 @@
                 {
                   "type": "text",
                   "text": "=round(entity.attributes.visibility, 2) + ' ' + entity.attributes.visibility_unit",
-                  "size": 13,
+                  "size": "=config.tile_val_size",
                   "weight": "semibold",
                   "color": "#F8FAFC"
                 }
@@ -231,13 +237,13 @@
                     {
                       "type": "icon",
                       "icon": "mdi:gauge",
-                      "size": 15,
+                      "size": "=config.tile_label_size + 3",
                       "color": "#CBD5E1"
                     },
                     {
                       "type": "text",
                       "text": "Pressure",
-                      "size": 12,
+                      "size": "=config.tile_label_size",
                       "color": "#CBD5E1"
                     }
                   ]
@@ -245,7 +251,7 @@
                 {
                   "type": "text",
                   "text": "=round(entity.attributes.pressure, 2) + ' ' + entity.attributes.pressure_unit",
-                  "size": 13,
+                  "size": "=config.tile_val_size",
                   "weight": "semibold",
                   "color": "#F8FAFC"
                 }
@@ -273,13 +279,13 @@
                     {
                       "type": "icon",
                       "icon": "mdi:weather-sunny",
-                      "size": 15,
+                      "size": "=config.tile_label_size + 3",
                       "color": "#CBD5E1"
                     },
                     {
                       "type": "text",
                       "text": "UV Index",
-                      "size": 12,
+                      "size": "=config.tile_label_size",
                       "color": "#CBD5E1"
                     }
                   ]
@@ -287,7 +293,7 @@
                 {
                   "type": "text",
                   "text": "=round(num(state(config.uv_index))) + ' UV'",
-                  "size": 13,
+                  "size": "=config.tile_val_size",
                   "weight": "semibold",
                   "color": "#F8FAFC"
                 }
@@ -315,13 +321,13 @@
                     {
                       "type": "icon",
                       "icon": "mdi:thermometer-water",
-                      "size": 15,
+                      "size": "=config.tile_label_size + 3",
                       "color": "#CBD5E1"
                     },
                     {
                       "type": "text",
                       "text": "Dew Point",
-                      "size": 12,
+                      "size": "=config.tile_label_size",
                       "color": "#CBD5E1"
                     }
                   ]
@@ -329,7 +335,7 @@
                 {
                   "type": "text",
                   "text": "=round(entity.attributes.dew_point) + entity.attributes.temperature_unit",
-                  "size": 13,
+                  "size": "=config.tile_val_size",
                   "weight": "semibold",
                   "color": "#F8FAFC"
                 }
@@ -344,13 +350,14 @@
       "radius": 14,
       "padding": 12,
       "color": "#FFFFFF14",
+      "visible": "=config.ai_summary != null && config.ai_summary != ''",
       "children": [
         {
           "type": "text",
-          "text": "=state_attr(config.summary_sensor, 'summary')",
-          "size": 13,
+          "text": "=state_attr(config.ai_summary, 'summary')",
+          "size": "=config.summary_size",
           "color": "#E2E8F0",
-          "maxLines": 4
+          "max_lines": 4
         }
       ]
     }
