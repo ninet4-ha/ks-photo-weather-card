@@ -43,12 +43,26 @@
             "fill": true,
             "children": [
               {
-                "type": "text",
-                "text": "=time(now.iso)",
-                "color": "#FFFFFF",
-                "size": "=config.clock_size",
-                "weight": "medium",
-                "visible": "=config.clock_pos == 'top-left'"
+                "type": "row",
+                "gap": 4,
+                "align": "end",
+                "visible": "=config.clock_pos == 'top-left'",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "=slice(time(now.iso), 0, -3)",
+                    "color": "#FFFFFF",
+                    "size": "=config.clock_size",
+                    "weight": "medium"
+                  },
+                  {
+                    "type": "text",
+                    "text": "=slice(time(now.iso), -2)",
+                    "color": "#FFFFFF",
+                    "size": "=round(config.clock_size * 0.5)",
+                    "weight": "medium"
+                  }
+                ]
               },
               {
                 "type": "text",
@@ -84,12 +98,26 @@
                 "flex": 1
               },
               {
-                "type": "text",
-                "text": "=time(now.iso)",
-                "color": "#FFFFFF",
-                "size": "=config.clock_size",
-                "weight": "medium",
-                "visible": "=config.clock_pos == 'top-right'"
+                "type": "row",
+                "gap": 4,
+                "align": "end",
+                "visible": "=config.clock_pos == 'top-right'",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "=slice(time(now.iso), 0, -3)",
+                    "color": "#FFFFFF",
+                    "size": "=config.clock_size",
+                    "weight": "medium"
+                  },
+                  {
+                    "type": "text",
+                    "text": "=slice(time(now.iso), -2)",
+                    "color": "#FFFFFF",
+                    "size": "=round(config.clock_size * 0.5)",
+                    "weight": "medium"
+                  }
+                ]
               },
               {
                 "type": "text",
@@ -135,12 +163,26 @@
             "align": "end",
             "children": [
               {
-                "type": "text",
-                "text": "=time(now.iso)",
-                "color": "#FFFFFF",
-                "size": "=config.clock_size",
-                "weight": "medium",
-                "visible": "=config.clock_pos == 'bottom-left'"
+                "type": "row",
+                "gap": 4,
+                "align": "end",
+                "visible": "=config.clock_pos == 'bottom-left'",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "=slice(time(now.iso), 0, -3)",
+                    "color": "#FFFFFF",
+                    "size": "=config.clock_size",
+                    "weight": "medium"
+                  },
+                  {
+                    "type": "text",
+                    "text": "=slice(time(now.iso), -2)",
+                    "color": "#FFFFFF",
+                    "size": "=round(config.clock_size * 0.5)",
+                    "weight": "medium"
+                  }
+                ]
               },
               {
                 "type": "text",
@@ -176,12 +218,26 @@
                 "flex": 1
               },
               {
-                "type": "text",
-                "text": "=time(now.iso)",
-                "color": "#FFFFFF",
-                "size": "=config.clock_size",
-                "weight": "medium",
-                "visible": "=config.clock_pos == 'bottom-right'"
+                "type": "row",
+                "gap": 4,
+                "align": "end",
+                "visible": "=config.clock_pos == 'bottom-right'",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "=slice(time(now.iso), 0, -3)",
+                    "color": "#FFFFFF",
+                    "size": "=config.clock_size",
+                    "weight": "medium"
+                  },
+                  {
+                    "type": "text",
+                    "text": "=slice(time(now.iso), -2)",
+                    "color": "#FFFFFF",
+                    "size": "=round(config.clock_size * 0.5)",
+                    "weight": "medium"
+                  }
+                ]
               },
               {
                 "type": "text",
