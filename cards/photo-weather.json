@@ -28,54 +28,179 @@
           }
         },
         {
-          "type": "text",
-          "text": "=time(now.iso)",
-          "color": "#FFFFFF",
-          "size": "=config.clock_size",
-          "weight": "medium",
-          "position": {
-            "top": "=config.clock_pos == 'top-left' || config.clock_pos == 'top-right' ? 14 : null",
-            "bottom": "=config.clock_pos == 'bottom-left' || config.clock_pos == 'bottom-right' ? 14 : null",
-            "left": "=config.clock_pos == 'top-left' || config.clock_pos == 'bottom-left' ? 16 : null",
-            "right": "=config.clock_pos == 'top-right' || config.clock_pos == 'bottom-right' ? 16 : null"
-          }
-        },
-        {
-          "type": "text",
-          "text": "=round(entity.attributes.temperature) + '°'",
-          "color": "#FFFFFF",
-          "size": "=config.temp_size",
-          "weight": "bold",
-          "position": {
-            "top": "=config.temp_pos == 'top-left' || config.temp_pos == 'top-right' ? 12 : null",
-            "bottom": "=config.temp_pos == 'bottom-left' || config.temp_pos == 'bottom-right' ? 12 : null",
-            "left": "=config.temp_pos == 'top-left' || config.temp_pos == 'bottom-left' ? 18 : null",
-            "right": "=config.temp_pos == 'top-right' || config.temp_pos == 'bottom-right' ? 18 : null"
-          }
-        },
-        {
           "type": "column",
-          "align": "=config.cond_pos == 'top-left' || config.cond_pos == 'bottom-left' ? 'start' : 'end'",
-          "gap": 2,
-          "position": {
-            "top": "=config.cond_pos == 'top-left' || config.cond_pos == 'top-right' ? 16 : null",
-            "bottom": "=config.cond_pos == 'bottom-left' || config.cond_pos == 'bottom-right' ? 16 : null",
-            "left": "=config.cond_pos == 'top-left' || config.cond_pos == 'bottom-left' ? 18 : null",
-            "right": "=config.cond_pos == 'top-right' || config.cond_pos == 'bottom-right' ? 18 : null"
-          },
+          "padding": 16,
           "children": [
             {
-              "type": "text",
-              "text": "=entity.text",
-              "color": "#FFFFFF",
-              "size": "=config.cond_size",
-              "weight": "semibold"
+              "type": "row",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "=time(now.iso)",
+                  "color": "#FFFFFF",
+                  "size": "=config.clock_size",
+                  "weight": "medium",
+                  "visible": "=config.clock_pos == 'top-left'"
+                },
+                {
+                  "type": "text",
+                  "text": "=round(entity.attributes.temperature) + '°'",
+                  "color": "#FFFFFF",
+                  "size": "=config.temp_size",
+                  "weight": "bold",
+                  "visible": "=config.temp_pos == 'top-left'"
+                },
+                {
+                  "type": "column",
+                  "align": "start",
+                  "gap": 2,
+                  "visible": "=config.cond_pos == 'top-left'",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "=entity.text",
+                      "color": "#FFFFFF",
+                      "size": "=config.cond_size",
+                      "weight": "semibold"
+                    },
+                    {
+                      "type": "text",
+                      "text": "='Feels like ' + round(entity.attributes.apparent_temperature) + '°'",
+                      "color": "#E2E8F0",
+                      "size": "=config.feels_size"
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "flex": 1
+                },
+                {
+                  "type": "text",
+                  "text": "=time(now.iso)",
+                  "color": "#FFFFFF",
+                  "size": "=config.clock_size",
+                  "weight": "medium",
+                  "visible": "=config.clock_pos == 'top-right'"
+                },
+                {
+                  "type": "text",
+                  "text": "=round(entity.attributes.temperature) + '°'",
+                  "color": "#FFFFFF",
+                  "size": "=config.temp_size",
+                  "weight": "bold",
+                  "visible": "=config.temp_pos == 'top-right'"
+                },
+                {
+                  "type": "column",
+                  "align": "end",
+                  "gap": 2,
+                  "visible": "=config.cond_pos == 'top-right'",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "=entity.text",
+                      "color": "#FFFFFF",
+                      "size": "=config.cond_size",
+                      "weight": "semibold"
+                    },
+                    {
+                      "type": "text",
+                      "text": "='Feels like ' + round(entity.attributes.apparent_temperature) + '°'",
+                      "color": "#E2E8F0",
+                      "size": "=config.feels_size"
+                    }
+                  ]
+                }
+              ]
             },
             {
-              "type": "text",
-              "text": "='Feels like ' + round(entity.attributes.apparent_temperature) + '°'",
-              "color": "#E2E8F0",
-              "size": "=config.feels_size"
+              "type": "box",
+              "flex": 1
+            },
+            {
+              "type": "row",
+              "align": "end",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "=time(now.iso)",
+                  "color": "#FFFFFF",
+                  "size": "=config.clock_size",
+                  "weight": "medium",
+                  "visible": "=config.clock_pos == 'bottom-left'"
+                },
+                {
+                  "type": "text",
+                  "text": "=round(entity.attributes.temperature) + '°'",
+                  "color": "#FFFFFF",
+                  "size": "=config.temp_size",
+                  "weight": "bold",
+                  "visible": "=config.temp_pos == 'bottom-left'"
+                },
+                {
+                  "type": "column",
+                  "align": "start",
+                  "gap": 2,
+                  "visible": "=config.cond_pos == 'bottom-left'",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "=entity.text",
+                      "color": "#FFFFFF",
+                      "size": "=config.cond_size",
+                      "weight": "semibold"
+                    },
+                    {
+                      "type": "text",
+                      "text": "='Feels like ' + round(entity.attributes.apparent_temperature) + '°'",
+                      "color": "#E2E8F0",
+                      "size": "=config.feels_size"
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "flex": 1
+                },
+                {
+                  "type": "text",
+                  "text": "=time(now.iso)",
+                  "color": "#FFFFFF",
+                  "size": "=config.clock_size",
+                  "weight": "medium",
+                  "visible": "=config.clock_pos == 'bottom-right'"
+                },
+                {
+                  "type": "text",
+                  "text": "=round(entity.attributes.temperature) + '°'",
+                  "color": "#FFFFFF",
+                  "size": "=config.temp_size",
+                  "weight": "bold",
+                  "visible": "=config.temp_pos == 'bottom-right'"
+                },
+                {
+                  "type": "column",
+                  "align": "end",
+                  "gap": 2,
+                  "visible": "=config.cond_pos == 'bottom-right'",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "=entity.text",
+                      "color": "#FFFFFF",
+                      "size": "=config.cond_size",
+                      "weight": "semibold"
+                    },
+                    {
+                      "type": "text",
+                      "text": "='Feels like ' + round(entity.attributes.apparent_temperature) + '°'",
+                      "color": "#E2E8F0",
+                      "size": "=config.feels_size"
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
