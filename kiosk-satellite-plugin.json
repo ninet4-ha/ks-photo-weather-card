@@ -3,13 +3,15 @@
   "apiVersion": 1,
   "id": "custom-photo-weather",
   "name": "Photo Weather Card",
-  "version": "1.0.12",
+  "version": "1.0.13",
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.10",
   "description": "Custom weather dashboard card with condition photography, OpenWeatherMap metrics, and AI weather summaries.",
   "author": "Custom",
   "license": "MIT",
-  "capabilities": ["dashboard.card"],
+  "capabilities": [
+    "dashboard.card"
+  ],
   "dashboard": {
     "cards": [
       {
@@ -31,25 +33,33 @@
             "key": "entity",
             "type": "entity",
             "name": "Weather Entity",
-            "domains": ["weather"]
+            "domains": [
+              "weather"
+            ]
           },
           {
             "key": "weather_code",
             "type": "entity",
             "name": "Weather Code Sensor",
-            "domains": ["sensor"]
+            "domains": [
+              "sensor"
+            ]
           },
           {
             "key": "uv_index",
             "type": "entity",
             "name": "UV Index Sensor",
-            "domains": ["sensor"]
+            "domains": [
+              "sensor"
+            ]
           },
           {
             "key": "ai_summary",
             "type": "entity",
             "name": "AI Weather Summary Sensor",
-            "domains": ["sensor"]
+            "domains": [
+              "sensor"
+            ]
           },
           {
             "key": "hero_height",
@@ -65,10 +75,22 @@
             "type": "select",
             "name": "Clock Corner",
             "options": [
-              { "value": "top-right", "name": "Top Right" },
-              { "value": "top-left", "name": "Top Left" },
-              { "value": "bottom-right", "name": "Bottom Right" },
-              { "value": "bottom-left", "name": "Bottom Left" }
+              {
+                "value": "top-right",
+                "name": "Top Right"
+              },
+              {
+                "value": "top-left",
+                "name": "Top Left"
+              },
+              {
+                "value": "bottom-right",
+                "name": "Bottom Right"
+              },
+              {
+                "value": "bottom-left",
+                "name": "Bottom Left"
+              }
             ],
             "default": "top-right"
           },
@@ -86,10 +108,22 @@
             "type": "select",
             "name": "Temperature Corner",
             "options": [
-              { "value": "bottom-left", "name": "Bottom Left" },
-              { "value": "top-left", "name": "Top Left" },
-              { "value": "bottom-right", "name": "Bottom Right" },
-              { "value": "top-right", "name": "Top Right" }
+              {
+                "value": "bottom-left",
+                "name": "Bottom Left"
+              },
+              {
+                "value": "top-left",
+                "name": "Top Left"
+              },
+              {
+                "value": "bottom-right",
+                "name": "Bottom Right"
+              },
+              {
+                "value": "top-right",
+                "name": "Top Right"
+              }
             ],
             "default": "bottom-left"
           },
@@ -107,10 +141,22 @@
             "type": "select",
             "name": "Condition Corner",
             "options": [
-              { "value": "bottom-right", "name": "Bottom Right" },
-              { "value": "bottom-left", "name": "Bottom Left" },
-              { "value": "top-right", "name": "Top Right" },
-              { "value": "top-left", "name": "Top Left" }
+              {
+                "value": "bottom-right",
+                "name": "Bottom Right"
+              },
+              {
+                "value": "bottom-left",
+                "name": "Bottom Left"
+              },
+              {
+                "value": "top-right",
+                "name": "Top Right"
+              },
+              {
+                "value": "top-left",
+                "name": "Top Left"
+              }
             ],
             "default": "bottom-right"
           },
