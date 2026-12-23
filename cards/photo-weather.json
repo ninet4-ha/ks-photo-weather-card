@@ -1,557 +1,370 @@
 {
   "type": "column",
   "gap": 10,
-  "padding": 12,
   "children": [
     {
       "type": "stack",
       "width": "100%",
-      "aspect": 1.78,
+      "height": 156,
       "radius": 18,
       "children": [
         {
           "type": "image",
           "width": "100%",
-          "aspect": 1.78,
-          "src": "=config.ha_url + '/local/weather/' + (num(state(config.weather_code)) == 800 ? (entity.state == 'clear-night' ? 'clear-night' : 'clear-day') : (num(state(config.weather_code)) >= 801 && num(state(config.weather_code)) <= 802 ? 'few-clouds' : (num(state(config.weather_code)) >= 803 ? 'overcast' : (num(state(config.weather_code)) >= 700 ? 'fog' : (num(state(config.weather_code)) == 511 || (num(state(config.weather_code)) >= 611 && num(state(config.weather_code)) <= 616) ? 'sleet' : (num(state(config.weather_code)) >= 600 ? 'snow' : (num(state(config.weather_code)) >= 502 && num(state(config.weather_code)) != 520 && num(state(config.weather_code)) != 521 ? 'heavy-rain' : ((num(state(config.weather_code)) >= 500 && num(state(config.weather_code)) <= 501) || num(state(config.weather_code)) == 521 ? 'rain' : (num(state(config.weather_code)) >= 300 ? 'drizzle' : (num(state(config.weather_code)) >= 200 ? 'thunderstorm' : 'overcast')))))))))) + '.jpg'",
+          "height": 156,
+          "src": "=config.ha_url + '/local/weather/bg/' + (num(state(config.weather_code)) == 800 ? (entity.state == 'clear-night' ? 'clear-night' : 'clear-day') : (num(state(config.weather_code)) >= 801 && num(state(config.weather_code)) <= 802 ? 'few-clouds' : (num(state(config.weather_code)) >= 803 ? 'overcast' : (num(state(config.weather_code)) >= 700 ? 'fog' : (num(state(config.weather_code)) == 511 || (num(state(config.weather_code)) >= 611 && num(state(config.weather_code)) <= 616) ? 'sleet' : (num(state(config.weather_code)) >= 600 ? 'snow' : (num(state(config.weather_code)) >= 502 && num(state(config.weather_code)) != 520 && num(state(config.weather_code)) != 521 ? 'heavy-rain' : ((num(state(config.weather_code)) >= 500 && num(state(config.weather_code)) <= 501) || num(state(config.weather_code)) == 521 ? 'rain' : (num(state(config.weather_code)) >= 300 ? 'drizzle' : (num(state(config.weather_code)) >= 200 ? 'thunderstorm' : 'overcast')))))))))) + '.jpg'",
           "fit": "cover",
           "radius": 18
         },
         {
           "type": "box",
           "width": "100%",
-          "aspect": 1.78,
+          "height": 156,
           "radius": 18,
           "gradient": {
             "type": "linear",
-            "direction": "bottom",
+            "direction": "right",
             "colors": [
-              "#00000000",
-              "#00000040",
-              "#000000D0"
+              "#0000001A",
+              "#00000066",
+              "#000000A6"
             ]
           }
         },
         {
           "type": "box",
           "width": "100%",
-          "aspect": 1.78,
-          "padding": 24,
-          "align": "top-start",
+          "height": 156,
+          "padding": 20,
+          "align": "center-start",
           "child": {
             "type": "row",
             "fill": true,
+            "align": "center",
             "children": [
               {
-                "type": "row",
-                "gap": 4,
-                "align": "end",
-                "visible": "=config.clock_pos == 'top-left'",
-                "children": [
-                  {
-                    "type": "text",
-                    "text": "=slice(time(now.iso), 0, -3)",
-                    "color": "#FFFFFF",
-                    "size": "=config.clock_size",
-                    "weight": "medium"
-                  },
-                  {
-                    "type": "text",
-                    "text": "=slice(time(now.iso), -2)",
-                    "color": "#FFFFFF",
-                    "size": "=round(config.clock_size * 0.5)",
-                    "weight": "medium"
-                  }
-                ]
-              },
-              {
-                "type": "text",
-                "text": "=round(entity.attributes.temperature) + '°'",
-                "color": "#FFFFFF",
-                "size": "=config.temp_size",
-                "weight": "bold",
-                "visible": "=config.temp_pos == 'top-left'"
-              },
-              {
-                "type": "column",
-                "align": "start",
-                "gap": 2,
-                "visible": "=config.cond_pos == 'top-left'",
-                "children": [
-                  {
-                    "type": "text",
-                    "text": "=entity.text",
-                    "color": "#FFFFFF",
-                    "size": "=config.cond_size",
-                    "weight": "semibold"
-                  },
-                  {
-                    "type": "text",
-                    "text": "='Feels like ' + round(entity.attributes.apparent_temperature) + '°'",
-                    "color": "#E2E8F0",
-                    "size": "=config.feels_size"
-                  }
-                ]
+                "type": "image",
+                "width": 124,
+                "height": 124,
+                "src": "=config.ha_url + '/local/weather/penguin/' + (num(state(config.weather_code)) == 800 ? (entity.state == 'clear-night' ? 'clear-night' : 'clear-day') : (num(state(config.weather_code)) >= 801 && num(state(config.weather_code)) <= 802 ? 'few-clouds' : (num(state(config.weather_code)) >= 803 ? 'overcast' : (num(state(config.weather_code)) >= 700 ? 'fog' : (num(state(config.weather_code)) == 511 || (num(state(config.weather_code)) >= 611 && num(state(config.weather_code)) <= 616) ? 'sleet' : (num(state(config.weather_code)) >= 600 ? 'snow' : (num(state(config.weather_code)) >= 502 && num(state(config.weather_code)) != 520 && num(state(config.weather_code)) != 521 ? 'heavy-rain' : ((num(state(config.weather_code)) >= 500 && num(state(config.weather_code)) <= 501) || num(state(config.weather_code)) == 521 ? 'rain' : (num(state(config.weather_code)) >= 300 ? 'drizzle' : (num(state(config.weather_code)) >= 200 ? 'thunderstorm' : 'overcast')))))))))) + '.png'",
+                "fit": "contain"
               },
               {
                 "type": "box",
                 "flex": 1
               },
               {
-                "type": "row",
-                "gap": 4,
-                "align": "end",
-                "visible": "=config.clock_pos == 'top-right'",
-                "children": [
-                  {
-                    "type": "text",
-                    "text": "=slice(time(now.iso), 0, -3)",
-                    "color": "#FFFFFF",
-                    "size": "=config.clock_size",
-                    "weight": "medium"
-                  },
-                  {
-                    "type": "text",
-                    "text": "=slice(time(now.iso), -2)",
-                    "color": "#FFFFFF",
-                    "size": "=round(config.clock_size * 0.5)",
-                    "weight": "medium"
-                  }
-                ]
-              },
-              {
-                "type": "text",
-                "text": "=round(entity.attributes.temperature) + '°'",
-                "color": "#FFFFFF",
-                "size": "=config.temp_size",
-                "weight": "bold",
-                "visible": "=config.temp_pos == 'top-right'"
-              },
-              {
                 "type": "column",
-                "align": "end",
-                "gap": 2,
-                "visible": "=config.cond_pos == 'top-right'",
-                "children": [
-                  {
-                    "type": "text",
-                    "text": "=entity.text",
-                    "color": "#FFFFFF",
-                    "size": "=config.cond_size",
-                    "weight": "semibold"
-                  },
-                  {
-                    "type": "text",
-                    "text": "='Feels like ' + round(entity.attributes.apparent_temperature) + '°'",
-                    "color": "#E2E8F0",
-                    "size": "=config.feels_size"
-                  }
-                ]
-              }
-            ]
-          }
-        },
-        {
-          "type": "box",
-          "width": "100%",
-          "aspect": 1.78,
-          "padding": 24,
-          "align": "bottom-start",
-          "child": {
-            "type": "row",
-            "fill": true,
-            "align": "end",
-            "children": [
-              {
-                "type": "row",
+                "align": "center",
                 "gap": 4,
-                "align": "end",
-                "visible": "=config.clock_pos == 'bottom-left'",
                 "children": [
                   {
-                    "type": "text",
-                    "text": "=slice(time(now.iso), 0, -3)",
-                    "color": "#FFFFFF",
-                    "size": "=config.clock_size",
-                    "weight": "medium"
+                    "type": "row",
+                    "gap": 6,
+                    "align": "end",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "=slice(time(now.iso), 0, -3)",
+                        "color": "#FFFFFF",
+                        "size": 68,
+                        "weight": "medium"
+                      },
+                      {
+                        "type": "text",
+                        "text": "=slice(time(now.iso), -2)",
+                        "color": "#FFFFFF",
+                        "size": 30,
+                        "weight": "medium"
+                      }
+                    ]
                   },
                   {
                     "type": "text",
-                    "text": "=slice(time(now.iso), -2)",
-                    "color": "#FFFFFF",
-                    "size": "=round(config.clock_size * 0.5)",
-                    "weight": "medium"
-                  }
-                ]
-              },
-              {
-                "type": "text",
-                "text": "=round(entity.attributes.temperature) + '°'",
-                "color": "#FFFFFF",
-                "size": "=config.temp_size",
-                "weight": "bold",
-                "visible": "=config.temp_pos == 'bottom-left'"
-              },
-              {
-                "type": "column",
-                "align": "start",
-                "gap": 2,
-                "visible": "=config.cond_pos == 'bottom-left'",
-                "children": [
-                  {
-                    "type": "text",
-                    "text": "=entity.text",
-                    "color": "#FFFFFF",
-                    "size": "=config.cond_size",
-                    "weight": "semibold"
-                  },
-                  {
-                    "type": "text",
-                    "text": "='Feels like ' + round(entity.attributes.apparent_temperature) + '°'",
+                    "text": "=entity.text + ' · ' + round(entity.attributes.temperature) + entity.attributes.temperature_unit",
                     "color": "#E2E8F0",
-                    "size": "=config.feels_size"
+                    "size": 22,
+                    "weight": "medium"
                   }
                 ]
               },
               {
                 "type": "box",
                 "flex": 1
-              },
-              {
-                "type": "row",
-                "gap": 4,
-                "align": "end",
-                "visible": "=config.clock_pos == 'bottom-right'",
-                "children": [
-                  {
-                    "type": "text",
-                    "text": "=slice(time(now.iso), 0, -3)",
-                    "color": "#FFFFFF",
-                    "size": "=config.clock_size",
-                    "weight": "medium"
-                  },
-                  {
-                    "type": "text",
-                    "text": "=slice(time(now.iso), -2)",
-                    "color": "#FFFFFF",
-                    "size": "=round(config.clock_size * 0.5)",
-                    "weight": "medium"
-                  }
-                ]
-              },
-              {
-                "type": "text",
-                "text": "=round(entity.attributes.temperature) + '°'",
-                "color": "#FFFFFF",
-                "size": "=config.temp_size",
-                "weight": "bold",
-                "visible": "=config.temp_pos == 'bottom-right'"
-              },
-              {
-                "type": "column",
-                "align": "end",
-                "gap": 2,
-                "visible": "=config.cond_pos == 'bottom-right'",
-                "children": [
-                  {
-                    "type": "text",
-                    "text": "=entity.text",
-                    "color": "#FFFFFF",
-                    "size": "=config.cond_size",
-                    "weight": "semibold"
-                  },
-                  {
-                    "type": "text",
-                    "text": "='Feels like ' + round(entity.attributes.apparent_temperature) + '°'",
-                    "color": "#E2E8F0",
-                    "size": "=config.feels_size"
-                  }
-                ]
               }
             ]
           }
-        }
-      ]
-    },
-    {
-      "type": "row",
-      "gap": 8,
-      "children": [
-        {
-          "type": "box",
-          "flex": 1,
-          "radius": 14,
-          "padding": 10,
-          "fill": "#FFFFFF14",
-          "children": [
-            {
-              "type": "column",
-              "align": "center",
-              "gap": 4,
-              "children": [
-                {
-                  "type": "row",
-                  "gap": 4,
-                  "align": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "icon": "mdi:weather-windy",
-                      "size": "=config.tile_label_size + 3",
-                      "color": "#CBD5E1"
-                    },
-                    {
-                      "type": "text",
-                      "text": "Wind",
-                      "size": "=config.tile_label_size",
-                      "color": "#CBD5E1"
-                    }
-                  ]
-                },
-                {
-                  "type": "text",
-                  "text": "=round(entity.attributes.wind_speed, 1) + ' mph ' + ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'][round((entity.attributes.wind_bearing % 360) / 22.5) % 16]",
-                  "size": "=config.tile_val_size",
-                  "weight": "semibold",
-                  "color": "#F8FAFC"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "box",
-          "flex": 1,
-          "radius": 14,
-          "padding": 10,
-          "fill": "#FFFFFF14",
-          "children": [
-            {
-              "type": "column",
-              "align": "center",
-              "gap": 4,
-              "children": [
-                {
-                  "type": "row",
-                  "gap": 4,
-                  "align": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "icon": "mdi:water-outline",
-                      "size": "=config.tile_label_size + 3",
-                      "color": "#CBD5E1"
-                    },
-                    {
-                      "type": "text",
-                      "text": "Humidity",
-                      "size": "=config.tile_label_size",
-                      "color": "#CBD5E1"
-                    }
-                  ]
-                },
-                {
-                  "type": "text",
-                  "text": "=round(entity.attributes.humidity) + '%'",
-                  "size": "=config.tile_val_size",
-                  "weight": "semibold",
-                  "color": "#F8FAFC"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "box",
-          "flex": 1,
-          "radius": 14,
-          "padding": 10,
-          "fill": "#FFFFFF14",
-          "children": [
-            {
-              "type": "column",
-              "align": "center",
-              "gap": 4,
-              "children": [
-                {
-                  "type": "row",
-                  "gap": 4,
-                  "align": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "icon": "mdi:eye-outline",
-                      "size": "=config.tile_label_size + 3",
-                      "color": "#CBD5E1"
-                    },
-                    {
-                      "type": "text",
-                      "text": "Visibility",
-                      "size": "=config.tile_label_size",
-                      "color": "#CBD5E1"
-                    }
-                  ]
-                },
-                {
-                  "type": "text",
-                  "text": "=round(entity.attributes.visibility, 2) + ' ' + entity.attributes.visibility_unit",
-                  "size": "=config.tile_val_size",
-                  "weight": "semibold",
-                  "color": "#F8FAFC"
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "type": "row",
-      "gap": 8,
-      "children": [
-        {
-          "type": "box",
-          "flex": 1,
-          "radius": 14,
-          "padding": 10,
-          "fill": "#FFFFFF14",
-          "children": [
-            {
-              "type": "column",
-              "align": "center",
-              "gap": 4,
-              "children": [
-                {
-                  "type": "row",
-                  "gap": 4,
-                  "align": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "icon": "mdi:gauge",
-                      "size": "=config.tile_label_size + 3",
-                      "color": "#CBD5E1"
-                    },
-                    {
-                      "type": "text",
-                      "text": "Pressure",
-                      "size": "=config.tile_label_size",
-                      "color": "#CBD5E1"
-                    }
-                  ]
-                },
-                {
-                  "type": "text",
-                  "text": "=round(entity.attributes.pressure, 2) + ' ' + entity.attributes.pressure_unit",
-                  "size": "=config.tile_val_size",
-                  "weight": "semibold",
-                  "color": "#F8FAFC"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "box",
-          "flex": 1,
-          "radius": 14,
-          "padding": 10,
-          "fill": "#FFFFFF14",
-          "children": [
-            {
-              "type": "column",
-              "align": "center",
-              "gap": 4,
-              "children": [
-                {
-                  "type": "row",
-                  "gap": 4,
-                  "align": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "icon": "mdi:weather-sunny",
-                      "size": "=config.tile_label_size + 3",
-                      "color": "#CBD5E1"
-                    },
-                    {
-                      "type": "text",
-                      "text": "UV Index",
-                      "size": "=config.tile_label_size",
-                      "color": "#CBD5E1"
-                    }
-                  ]
-                },
-                {
-                  "type": "text",
-                  "text": "=round(num(state(config.uv_index))) + ' UV'",
-                  "size": "=config.tile_val_size",
-                  "weight": "semibold",
-                  "color": "#F8FAFC"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "box",
-          "flex": 1,
-          "radius": 14,
-          "padding": 10,
-          "fill": "#FFFFFF14",
-          "children": [
-            {
-              "type": "column",
-              "align": "center",
-              "gap": 4,
-              "children": [
-                {
-                  "type": "row",
-                  "gap": 4,
-                  "align": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "icon": "mdi:thermometer-water",
-                      "size": "=config.tile_label_size + 3",
-                      "color": "#CBD5E1"
-                    },
-                    {
-                      "type": "text",
-                      "text": "Dew Point",
-                      "size": "=config.tile_label_size",
-                      "color": "#CBD5E1"
-                    }
-                  ]
-                },
-                {
-                  "type": "text",
-                  "text": "=round(entity.attributes.dew_point) + entity.attributes.temperature_unit",
-                  "size": "=config.tile_val_size",
-                  "weight": "semibold",
-                  "color": "#F8FAFC"
-                }
-              ]
-            }
-          ]
         }
       ]
     },
     {
       "type": "box",
-      "radius": 14,
-      "padding": 12,
-      "fill": "#FFFFFF14",
-      "visible": "=config.ai_summary != null && config.ai_summary != ''",
-      "children": [
-        {
-          "type": "text",
-          "text": "=state_attr(config.ai_summary, 'summary')",
-          "size": "=config.summary_size",
-          "color": "#E2E8F0",
-          "max_lines": 4
-        }
-      ]
+      "width": "100%",
+      "padding": 14,
+      "child": {
+        "type": "column",
+        "gap": 10,
+        "children": [
+          {
+            "type": "row",
+            "gap": 10,
+            "children": [
+              {
+                "type": "box",
+                "flex": 1,
+                "height": 64,
+                "radius": 14,
+                "padding": 12,
+                "fill": "#FFFFFF14",
+                "child": {
+                  "type": "row",
+                  "gap": 12,
+                  "align": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "icon": "mdi:weather-windy",
+                      "size": 24,
+                      "color": "#94A3B8"
+                    },
+                    {
+                      "type": "column",
+                      "align": "start",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Wind",
+                          "size": 13,
+                          "color": "#94A3B8"
+                        },
+                        {
+                          "type": "text",
+                          "text": "=round(entity.attributes.wind_speed, 1) + ' mph ' + ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'][round((entity.attributes.wind_bearing % 360) / 22.5) % 16]",
+                          "size": 17,
+                          "weight": "semibold",
+                          "color": "#F8FAFC"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "box",
+                "flex": 1,
+                "height": 64,
+                "radius": 14,
+                "padding": 12,
+                "fill": "#FFFFFF14",
+                "child": {
+                  "type": "row",
+                  "gap": 12,
+                  "align": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "icon": "mdi:water-outline",
+                      "size": 24,
+                      "color": "#94A3B8"
+                    },
+                    {
+                      "type": "column",
+                      "align": "start",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Humidity",
+                          "size": 13,
+                          "color": "#94A3B8"
+                        },
+                        {
+                          "type": "text",
+                          "text": "=round(entity.attributes.humidity) + '%'",
+                          "size": 17,
+                          "weight": "semibold",
+                          "color": "#F8FAFC"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "box",
+                "flex": 1,
+                "height": 64,
+                "radius": 14,
+                "padding": 12,
+                "fill": "#FFFFFF14",
+                "child": {
+                  "type": "row",
+                  "gap": 12,
+                  "align": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "icon": "mdi:eye-outline",
+                      "size": 24,
+                      "color": "#94A3B8"
+                    },
+                    {
+                      "type": "column",
+                      "align": "start",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Visibility",
+                          "size": 13,
+                          "color": "#94A3B8"
+                        },
+                        {
+                          "type": "text",
+                          "text": "=round(entity.attributes.visibility, 2) + ' ' + entity.attributes.visibility_unit",
+                          "size": 17,
+                          "weight": "semibold",
+                          "color": "#F8FAFC"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "gap": 10,
+            "children": [
+              {
+                "type": "box",
+                "flex": 1,
+                "height": 64,
+                "radius": 14,
+                "padding": 12,
+                "fill": "#FFFFFF14",
+                "child": {
+                  "type": "row",
+                  "gap": 12,
+                  "align": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "icon": "mdi:thermometer",
+                      "size": 24,
+                      "color": "#94A3B8"
+                    },
+                    {
+                      "type": "column",
+                      "align": "start",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Feels Like",
+                          "size": 13,
+                          "color": "#94A3B8"
+                        },
+                        {
+                          "type": "text",
+                          "text": "=round(entity.attributes.apparent_temperature) + entity.attributes.temperature_unit",
+                          "size": 17,
+                          "weight": "semibold",
+                          "color": "#F8FAFC"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "box",
+                "flex": 1,
+                "height": 64,
+                "radius": 14,
+                "padding": 12,
+                "fill": "#FFFFFF14",
+                "child": {
+                  "type": "row",
+                  "gap": 12,
+                  "align": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "icon": "mdi:weather-sunny",
+                      "size": 24,
+                      "color": "#94A3B8"
+                    },
+                    {
+                      "type": "column",
+                      "align": "start",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "UV Index",
+                          "size": 13,
+                          "color": "#94A3B8"
+                        },
+                        {
+                          "type": "text",
+                          "text": "=round(num(state(config.uv_index))) + ' UV'",
+                          "size": 17,
+                          "weight": "semibold",
+                          "color": "#F8FAFC"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "box",
+                "flex": 1,
+                "height": 64,
+                "radius": 14,
+                "padding": 12,
+                "fill": "#FFFFFF14",
+                "child": {
+                  "type": "row",
+                  "gap": 12,
+                  "align": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "icon": "mdi:thermometer-water",
+                      "size": 24,
+                      "color": "#94A3B8"
+                    },
+                    {
+                      "type": "column",
+                      "align": "start",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Dew Point",
+                          "size": 13,
+                          "color": "#94A3B8"
+                        },
+                        {
+                          "type": "text",
+                          "text": "=round(entity.attributes.dew_point) + entity.attributes.temperature_unit",
+                          "size": 17,
+                          "weight": "semibold",
+                          "color": "#F8FAFC"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }
