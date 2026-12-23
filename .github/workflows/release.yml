@@ -55,5 +55,10 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: |
+                  - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            kiosk-satellite-plugin.json
             ${{ steps.meta.outputs.asset_base }}.zip
             ${{ steps.meta.outputs.asset_base }}.zip.sha256
