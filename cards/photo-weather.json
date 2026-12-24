@@ -1,9 +1,10 @@
 {
   "type": "column",
+  "gap": 0,
   "children": [
     {
       "type": "stack",
-      "height": 152,
+      "height": 150,
       "children": [
         {
           "type": "image",
@@ -16,9 +17,9 @@
             "type": "linear",
             "direction": "right",
             "colors": [
-              "#00000010",
-              "#00000055",
-              "#00000088"
+              "#00000015",
+              "#00000045",
+              "#00000075"
             ]
           }
         },
@@ -35,8 +36,8 @@
                 {
                   "type": "image",
                   "src": "=config.ha_url + '/local/weather/penguin/' + (num(state(config.weather_code)) == 800 ? (entity.state == 'clear-night' ? 'clear-night' : 'clear-day') : (num(state(config.weather_code)) >= 801 && num(state(config.weather_code)) <= 802 ? 'few-clouds' : (num(state(config.weather_code)) >= 803 ? 'overcast' : (num(state(config.weather_code)) >= 700 ? 'fog' : (num(state(config.weather_code)) == 511 || (num(state(config.weather_code)) >= 611 && num(state(config.weather_code)) <= 616) ? 'sleet' : (num(state(config.weather_code)) >= 600 ? 'snow' : (num(state(config.weather_code)) >= 502 && num(state(config.weather_code)) != 520 && num(state(config.weather_code)) != 521 ? 'heavy-rain' : ((num(state(config.weather_code)) >= 500 && num(state(config.weather_code)) <= 501) || num(state(config.weather_code)) == 521 ? 'rain' : (num(state(config.weather_code)) >= 300 ? 'drizzle' : (num(state(config.weather_code)) >= 200 ? 'thunderstorm' : 'overcast')))))))))) + '.png'",
-                  "width": 120,
-                  "height": 120,
+                  "width": 118,
+                  "height": 118,
                   "fit": "contain"
                 }
               ]
@@ -45,17 +46,17 @@
               "type": "column",
               "flex": 2,
               "align": "center",
-              "gap": 4,
+              "gap": 2,
               "children": [
                 {
                   "type": "row",
                   "align": "end",
-                  "gap": 5,
+                  "gap": 4,
                   "children": [
                     {
                       "type": "text",
                       "text": "=slice(time(now.iso), 0, -3)",
-                      "size": 68,
+                      "size": 66,
                       "weight": "bold",
                       "color": "#FFFFFF"
                     },
@@ -65,9 +66,9 @@
                         {
                           "type": "text",
                           "text": "=slice(time(now.iso), -2)",
-                          "size": 26,
+                          "size": 25,
                           "weight": "semibold",
-                          "color": "#FFFFFF"
+                          "color": "#F1F5F9"
                         },
                         {
                           "type": "box",
@@ -81,7 +82,7 @@
                 {
                   "type": "text",
                   "text": "=entity.text + ' \u00b7 ' + round(entity.attributes.temperature) + entity.attributes.temperature_unit",
-                  "size": 21,
+                  "size": 20,
                   "weight": "medium",
                   "color": "#F8FAFC"
                 }
@@ -106,9 +107,9 @@
                 {
                   "type": "box",
                   "flex": 1,
-                  "height": 68,
-                  "radius": 12,
-                  "padding": 10,
+                  "height": 66,
+                  "radius": 14,
+                  "padding": 12,
                   "background": "#FFFFFF14",
                   "border": "#FFFFFF1F",
                   "children": [
@@ -120,7 +121,7 @@
                         {
                           "type": "icon",
                           "icon": "mdi:weather-windy",
-                          "size": 20,
+                          "size": 22,
                           "color": "#94A3B8"
                         },
                         {
@@ -137,7 +138,7 @@
                               "type": "text",
                               "text": "=round(entity.attributes.wind_speed, 1) + ' mph ' + ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'][round((entity.attributes.wind_bearing % 360) / 22.5) % 16]",
                               "size": 15,
-                              "weight": "bold",
+                              "weight": "semibold",
                               "color": "#F8FAFC"
                             }
                           ]
@@ -149,9 +150,9 @@
                 {
                   "type": "box",
                   "flex": 1,
-                  "height": 68,
-                  "radius": 12,
-                  "padding": 10,
+                  "height": 66,
+                  "radius": 14,
+                  "padding": 12,
                   "background": "#FFFFFF14",
                   "border": "#FFFFFF1F",
                   "children": [
@@ -163,7 +164,7 @@
                         {
                           "type": "icon",
                           "icon": "mdi:water-outline",
-                          "size": 20,
+                          "size": 22,
                           "color": "#94A3B8"
                         },
                         {
@@ -180,7 +181,7 @@
                               "type": "text",
                               "text": "=round(entity.attributes.humidity) + '%'",
                               "size": 15,
-                              "weight": "bold",
+                              "weight": "semibold",
                               "color": "#F8FAFC"
                             }
                           ]
@@ -192,9 +193,9 @@
                 {
                   "type": "box",
                   "flex": 1,
-                  "height": 68,
-                  "radius": 12,
-                  "padding": 10,
+                  "height": 66,
+                  "radius": 14,
+                  "padding": 12,
                   "background": "#FFFFFF14",
                   "border": "#FFFFFF1F",
                   "children": [
@@ -206,7 +207,7 @@
                         {
                           "type": "icon",
                           "icon": "mdi:eye-outline",
-                          "size": 20,
+                          "size": 22,
                           "color": "#94A3B8"
                         },
                         {
@@ -223,7 +224,7 @@
                               "type": "text",
                               "text": "=round(entity.attributes.visibility, 2) + ' ' + entity.attributes.visibility_unit",
                               "size": 15,
-                              "weight": "bold",
+                              "weight": "semibold",
                               "color": "#F8FAFC"
                             }
                           ]
@@ -241,9 +242,9 @@
                 {
                   "type": "box",
                   "flex": 1,
-                  "height": 68,
-                  "radius": 12,
-                  "padding": 10,
+                  "height": 66,
+                  "radius": 14,
+                  "padding": 12,
                   "background": "#FFFFFF14",
                   "border": "#FFFFFF1F",
                   "children": [
@@ -255,7 +256,7 @@
                         {
                           "type": "icon",
                           "icon": "mdi:thermometer",
-                          "size": 20,
+                          "size": 22,
                           "color": "#94A3B8"
                         },
                         {
@@ -272,7 +273,7 @@
                               "type": "text",
                               "text": "=round(entity.attributes.apparent_temperature) + entity.attributes.temperature_unit",
                               "size": 15,
-                              "weight": "bold",
+                              "weight": "semibold",
                               "color": "#F8FAFC"
                             }
                           ]
@@ -284,9 +285,9 @@
                 {
                   "type": "box",
                   "flex": 1,
-                  "height": 68,
-                  "radius": 12,
-                  "padding": 10,
+                  "height": 66,
+                  "radius": 14,
+                  "padding": 12,
                   "background": "#FFFFFF14",
                   "border": "#FFFFFF1F",
                   "children": [
@@ -298,7 +299,7 @@
                         {
                           "type": "icon",
                           "icon": "mdi:weather-sunny",
-                          "size": 20,
+                          "size": 22,
                           "color": "#94A3B8"
                         },
                         {
@@ -315,7 +316,7 @@
                               "type": "text",
                               "text": "=round(num(state(config.uv_index))) + ' UV'",
                               "size": 15,
-                              "weight": "bold",
+                              "weight": "semibold",
                               "color": "#F8FAFC"
                             }
                           ]
@@ -327,9 +328,9 @@
                 {
                   "type": "box",
                   "flex": 1,
-                  "height": 68,
-                  "radius": 12,
-                  "padding": 10,
+                  "height": 66,
+                  "radius": 14,
+                  "padding": 12,
                   "background": "#FFFFFF14",
                   "border": "#FFFFFF1F",
                   "children": [
@@ -341,7 +342,7 @@
                         {
                           "type": "icon",
                           "icon": "mdi:thermometer-water",
-                          "size": 20,
+                          "size": 22,
                           "color": "#94A3B8"
                         },
                         {
@@ -358,7 +359,7 @@
                               "type": "text",
                               "text": "=round(entity.attributes.dew_point) + entity.attributes.temperature_unit",
                               "size": 15,
-                              "weight": "bold",
+                              "weight": "semibold",
                               "color": "#F8FAFC"
                             }
                           ]
