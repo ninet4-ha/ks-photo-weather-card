@@ -3,10 +3,10 @@
   "apiVersion": 1,
   "id": "custom-photo-weather",
   "name": "Photo Weather Card",
-  "version": "0.2.8",
+  "version": "0.2.9",
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.10",
-  "description": "Custom 12x5 weather dashboard card with layered scenery, penguin weather character, and OpenWeatherMap metrics.",
+  "description": "Custom weather dashboard card with condition photography, penguin mascot, and OpenWeatherMap metrics.",
   "author": "Custom",
   "license": "MIT",
   "capabilities": [
