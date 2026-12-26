@@ -18,7 +18,7 @@
       "children": [
         {
           "type": "image",
-          "src": "=base_url + '/local/weather/bg/' + weather_slug + '.jpg'",
+          "url": "=base_url + '/local/weather/bg/' + weather_slug + '.jpg'",
           "fit": "cover"
         },
         {
@@ -31,7 +31,7 @@
               "align": "center",
               "child": {
                 "type": "image",
-                "src": "=base_url + '/local/weather/penguin/' + weather_slug + '.png'",
+                "url": "=base_url + '/local/weather/penguin/' + weather_slug + '.png'",
                 "fit": "contain"
               }
             },
@@ -98,20 +98,14 @@
                   ]
                 },
                 {
-                  "type": "stack",
+                  "type": "column",
+                  "align": "center",
                   "children": [
                     {
                       "type": "text",
                       "text": "=condition_text",
                       "size": 18,
-                      "color": "rgba(0, 0, 0, 0.5)",
-                      "position": { "left": 1, "top": 1 }
-                    },
-                    {
-                      "type": "text",
-                      "text": "=condition_text",
-                      "size": 18,
-                      "color": "rgba(255, 255, 255, 0.9)"
+                      "color": "rgba(255, 255, 255, 0.95)"
                     }
                   ]
                 }
