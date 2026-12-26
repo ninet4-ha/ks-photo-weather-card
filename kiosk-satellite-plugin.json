@@ -1,60 +1,19 @@
 {
-  "schemaVersion": 1,
-  "apiVersion": 1,
-  "id": "custom-photo-weather",
+  "id": "photo-weather-card",
   "name": "Photo Weather Card",
-  "version": "0.2.11",
-  "minAndroidSdk": 24,
+  "version": "0.2.12",
+  "description": "Dynamic photo weather card with local Flutter clock, weather hero background, penguin character, and 3x2 weather metrics grid.",
+  "author": "bapesupreme",
   "minAppVersion": "2026.12.10",
-  "description": "Custom 12x5 weather card with condition scenery, penguin character sprite, clock, and 6-metric grid.",
-  "author": "Custom",
-  "license": "MIT",
-  "capabilities": [
-    "dashboard.card"
-  ],
-  "dashboard": {
-    "cards": [
-      {
-        "key": "photo-weather",
-        "name": "Photo Weather",
-        "template": "cards/photo-weather.json",
-        "size": {
-          "columns": 12,
-          "rows": 5
-        },
-        "settings": [
-          {
-            "key": "ha_url",
-            "type": "text",
-            "name": "Home Assistant URL",
-            "default": "http://homeassistant.local:8123"
-          },
-          {
-            "key": "entity",
-            "type": "entity",
-            "name": "Weather Entity",
-            "domains": [
-              "weather"
-            ]
-          },
-          {
-            "key": "weather_code",
-            "type": "entity",
-            "name": "Weather Code Sensor",
-            "domains": [
-              "sensor"
-            ]
-          },
-          {
-            "key": "uv_index",
-            "type": "entity",
-            "name": "UV Index Sensor",
-            "domains": [
-              "sensor"
-            ]
-          }
-        ]
-      }
-    ]
-  }
+  "cards": [
+    {
+      "key": "photo-weather",
+      "name": "Photo Weather",
+      "description": "50/50 weather hero banner with local clock and 6-tile weather metrics grid.",
+      "icon": "mdi:weather-partly-cloudy",
+      "template": "cards/photo-weather.json",
+      "columns": 12,
+      "rows": 4
+    }
+  ]
 }
