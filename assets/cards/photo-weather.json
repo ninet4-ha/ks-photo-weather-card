@@ -1,14 +1,6 @@
 {
   "type": "column",
   "fill": true,
-  "let": {
-    "w_code": "=num(state('sensor.openweathermap_weather_code'), 800)",
-    "is_night": "=state('sun.sun') == 'below_horizon'",
-    "weather_slug": "=w_code >= 200 && w_code < 300 ? 'thunderstorm' : (w_code >= 300 && w_code < 600 ? 'rain' : (w_code >= 600 && w_code < 700 ? 'snow' : (w_code >= 700 && w_code < 800 ? 'fog' : (w_code == 800 ? (is_night ? 'clear-night' : 'clear-day') : ((w_code == 801 || w_code == 802) ? (is_night ? 'partly-cloudy-night' : 'partly-cloudy-day') : 'cloudy')))))",
-    "clock_time": "=(now.hour % 12 == 0 ? 12 : now.hour % 12) + ':' + pad(now.minute, 2)",
-    "clock_ampm": "=now.hour >= 12 ? 'PM' : 'AM'",
-    "condition_line": "=title(replace(state('weather.openweathercard'), '-', ' ')) + ' • ' + round(attr('weather.openweathercard', 'temperature')) + '°'"
-  },
   "children": [
     {
       "type": "stack",
@@ -16,7 +8,7 @@
       "children": [
         {
           "type": "image",
-          "src": "='/local/weather/bg/' + weather_slug + '.jpg'",
+          "src": "=state('sensor.openweathermap_weather_code') == '800' ? '/local/weather/bg/clear-day.jpg' : '/local/weather/bg/cloudy.jpg'",
           "fit": "cover"
         },
         {
@@ -29,7 +21,7 @@
               "align": "center",
               "child": {
                 "type": "image",
-                "src": "='/local/weather/penguin/' + weather_slug + '.png'",
+                "src": "=state('sensor.openweathermap_weather_code') == '800' ? '/local/weather/penguin/clear-day.png' : '/local/weather/penguin/cloudy.png'",
                 "fit": "contain"
               }
             },
@@ -37,7 +29,6 @@
               "type": "column",
               "flex": 2,
               "align": "center",
-              "justify": "center",
               "children": [
                 {
                   "type": "row",
@@ -49,15 +40,15 @@
                       "children": [
                         {
                           "type": "text",
-                          "text": "=clock_time",
+                          "text": "{{ now().strftime('%-I:%M') }}",
                           "size": 48,
                           "weight": "bold",
-                          "color": "rgba(0, 0, 0, 0.5)",
-                          "margin": { "left": 2, "top": 2 }
+                          "color": "#80000000",
+                          "padding": [2, 0, 0, 2]
                         },
                         {
                           "type": "text",
-                          "text": "=clock_time",
+                          "text": "{{ now().strftime('%-I:%M') }}",
                           "size": 48,
                           "weight": "bold",
                           "color": "#FFFFFF"
@@ -69,15 +60,15 @@
                       "children": [
                         {
                           "type": "text",
-                          "text": "=clock_ampm",
+                          "text": "{{ now().strftime('%p') }}",
                           "size": 24,
                           "weight": "medium",
-                          "color": "rgba(0, 0, 0, 0.5)",
-                          "margin": { "left": 1, "top": 1 }
+                          "color": "#80000000",
+                          "padding": [1, 0, 0, 1]
                         },
                         {
                           "type": "text",
-                          "text": "=clock_ampm",
+                          "text": "{{ now().strftime('%p') }}",
                           "size": 24,
                           "weight": "medium",
                           "color": "#FFFFFF"
@@ -91,16 +82,16 @@
                   "children": [
                     {
                       "type": "text",
-                      "text": "=condition_line",
+                      "text": "{{ states('weather.openweathercard') | replace('-', ' ') | title }} • {{ state_attr('weather.openweathercard', 'temperature') | round(0) }}°",
                       "size": 18,
-                      "color": "rgba(0, 0, 0, 0.5)",
-                      "margin": { "left": 1, "top": 1 }
+                      "color": "#80000000",
+                      "padding": [1, 0, 0, 1]
                     },
                     {
                       "type": "text",
-                      "text": "=condition_line",
+                      "text": "{{ states('weather.openweathercard') | replace('-', ' ') | title }} • {{ state_attr('weather.openweathercard', 'temperature') | round(0) }}°",
                       "size": 18,
-                      "color": "rgba(255, 255, 255, 0.9)"
+                      "color": "#E6FFFFFF"
                     }
                   ]
                 }
@@ -122,67 +113,46 @@
           "gap": 12,
           "children": [
             {
-              "type": "box",
+              "type": "column",
               "flex": 1,
-              "fill": "rgba(255, 255, 255, 0.1)",
-              "radius": 8,
               "align": "center",
-              "child": {
-                "type": "column",
-                "align": "center",
-                "justify": "center",
-                "children": [
-                  {
-                    "type": "text",
-                    "text": "=round(attr('weather.openweathercard', 'apparent_temperature')) + ' ' + attr('weather.openweathercard', 'temperature_unit')",
-                    "size": 18,
-                    "weight": "bold"
-                  },
-                  { "type": "text", "text": "Feels Like", "size": 12, "color": "rgba(255, 255, 255, 0.7)" }
-                ]
-              }
+              "children": [
+                {
+                  "type": "text",
+                  "text": "{{ state_attr('weather.openweathercard', 'apparent_temperature') | round(0) }} {{ state_attr('weather.openweathercard', 'temperature_unit') }}",
+                  "size": 18,
+                  "weight": "bold"
+                },
+                { "type": "text", "text": "Feels Like", "size": 12, "color": "skin.muted" }
+              ]
             },
             {
-              "type": "box",
+              "type": "column",
               "flex": 1,
-              "fill": "rgba(255, 255, 255, 0.1)",
-              "radius": 8,
               "align": "center",
-              "child": {
-                "type": "column",
-                "align": "center",
-                "justify": "center",
-                "children": [
-                  {
-                    "type": "text",
-                    "text": "=round(attr('weather.openweathercard', 'humidity')) + '%'",
-                    "size": 18,
-                    "weight": "bold"
-                  },
-                  { "type": "text", "text": "Humidity", "size": 12, "color": "rgba(255, 255, 255, 0.7)" }
-                ]
-              }
+              "children": [
+                {
+                  "type": "text",
+                  "text": "{{ state_attr('weather.openweathercard', 'humidity') | round(0) }}%",
+                  "size": 18,
+                  "weight": "bold"
+                },
+                { "type": "text", "text": "Humidity", "size": 12, "color": "skin.muted" }
+              ]
             },
             {
-              "type": "box",
+              "type": "column",
               "flex": 1,
-              "fill": "rgba(255, 255, 255, 0.1)",
-              "radius": 8,
               "align": "center",
-              "child": {
-                "type": "column",
-                "align": "center",
-                "justify": "center",
-                "children": [
-                  {
-                    "type": "text",
-                    "text": "=state('sensor.openweathermap_uv_index')",
-                    "size": 18,
-                    "weight": "bold"
-                  },
-                  { "type": "text", "text": "UV Index", "size": 12, "color": "rgba(255, 255, 255, 0.7)" }
-                ]
-              }
+              "children": [
+                {
+                  "type": "text",
+                  "text": "{{ states('sensor.openweathermap_uv_index') }}",
+                  "size": 18,
+                  "weight": "bold"
+                },
+                { "type": "text", "text": "UV Index", "size": 12, "color": "skin.muted" }
+              ]
             }
           ]
         },
@@ -192,67 +162,46 @@
           "gap": 12,
           "children": [
             {
-              "type": "box",
+              "type": "column",
               "flex": 1,
-              "fill": "rgba(255, 255, 255, 0.1)",
-              "radius": 8,
               "align": "center",
-              "child": {
-                "type": "column",
-                "align": "center",
-                "justify": "center",
-                "children": [
-                  {
-                    "type": "text",
-                    "text": "=round(attr('weather.openweathercard', 'wind_speed')) + ' ' + attr('weather.openweathercard', 'wind_speed_unit')",
-                    "size": 18,
-                    "weight": "bold"
-                  },
-                  { "type": "text", "text": "Wind", "size": 12, "color": "rgba(255, 255, 255, 0.7)" }
-                ]
-              }
+              "children": [
+                {
+                  "type": "text",
+                  "text": "{{ state_attr('weather.openweathercard', 'wind_speed') | round(0) }} {{ state_attr('weather.openweathercard', 'wind_speed_unit') }}",
+                  "size": 18,
+                  "weight": "bold"
+                },
+                { "type": "text", "text": "Wind", "size": 12, "color": "skin.muted" }
+              ]
             },
             {
-              "type": "box",
+              "type": "column",
               "flex": 1,
-              "fill": "rgba(255, 255, 255, 0.1)",
-              "radius": 8,
               "align": "center",
-              "child": {
-                "type": "column",
-                "align": "center",
-                "justify": "center",
-                "children": [
-                  {
-                    "type": "text",
-                    "text": "=round(attr('weather.openweathercard', 'visibility'), 1) + ' ' + attr('weather.openweathercard', 'visibility_unit')",
-                    "size": 18,
-                    "weight": "bold"
-                  },
-                  { "type": "text", "text": "Visibility", "size": 12, "color": "rgba(255, 255, 255, 0.7)" }
-                ]
-              }
+              "children": [
+                {
+                  "type": "text",
+                  "text": "{{ state_attr('weather.openweathercard', 'visibility') | round(1) }} {{ state_attr('weather.openweathercard', 'visibility_unit') }}",
+                  "size": 18,
+                  "weight": "bold"
+                },
+                { "type": "text", "text": "Visibility", "size": 12, "color": "skin.muted" }
+              ]
             },
             {
-              "type": "box",
+              "type": "column",
               "flex": 1,
-              "fill": "rgba(255, 255, 255, 0.1)",
-              "radius": 8,
               "align": "center",
-              "child": {
-                "type": "column",
-                "align": "center",
-                "justify": "center",
-                "children": [
-                  {
-                    "type": "text",
-                    "text": "=round(attr('weather.openweathercard', 'dew_point')) + ' ' + attr('weather.openweathercard', 'temperature_unit')",
-                    "size": 18,
-                    "weight": "bold"
-                  },
-                  { "type": "text", "text": "Dew Point", "size": 12, "color": "rgba(255, 255, 255, 0.7)" }
-                ]
-              }
+              "children": [
+                {
+                  "type": "text",
+                  "text": "{{ state_attr('weather.openweathercard', 'dew_point') | round(0) }} {{ state_attr('weather.openweathercard', 'temperature_unit') }}",
+                  "size": 18,
+                  "weight": "bold"
+                },
+                { "type": "text", "text": "Dew Point", "size": 12, "color": "skin.muted" }
+              ]
             }
           ]
         }
