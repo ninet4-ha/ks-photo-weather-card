@@ -2,14 +2,17 @@
   "type": "column",
   "fill": true,
   "let": {
-    "base_url": "=config.ha_url ?? 'http://homeassistant.local:8123'",
+    "raw_url": "=config.ha_url ?? 'http://homeassistant.local:8123'",
+    "base_url": "=slice(raw_url, -1) == '/' ? slice(raw_url, 0, -1) : raw_url",
     "w_code": "=num(state(config.code_sensor)) ?? 800",
     "is_night": "=state('sun.sun') == 'below_horizon'",
     "weather_slug": "=w_code >= 200 && w_code < 300 ? 'thunderstorm' : (w_code >= 300 && w_code < 600 ? 'rain' : (w_code >= 600 && w_code < 700 ? 'snow' : (w_code >= 700 && w_code < 800 ? 'fog' : (w_code == 800 ? (is_night ? 'clear-night' : 'clear-day') : ((w_code == 801 || w_code == 802) ? (is_night ? 'partly-cloudy-night' : 'partly-cloudy-day') : 'cloudy')))))",
     "clock_time": "=(now.hour % 12 == 0 ? 12 : now.hour % 12) + ':' + pad(now.minute, 2)",
     "clock_ampm": "=now.hour >= 12 ? 'PM' : 'AM'",
     "temp_now": "=entity.attributes.temperature",
-    "condition_text": "=(entity.text ?? entity.state ?? 'Weather') + ' • ' + (temp_now != null ? round(temp_now) + '°' : '--')"
+    "condition_text": "=(entity.text ?? entity.state ?? 'Weather') + ' • ' + (temp_now != null ? round(temp_now) + '°' : '--')",
+    "uv_raw": "=state(config.uv_sensor)",
+    "uv_text": "=(uv_raw == null || uv_raw == 'unknown' || uv_raw == 'unavailable') ? '--' : uv_raw"
   },
   "children": [
     {
@@ -58,7 +61,7 @@
                           "text": "=clock_time",
                           "size": 48,
                           "weight": "bold",
-                          "color": "rgba(0, 0, 0, 0.5)",
+                          "color": "rgba(0, 0, 0, 0.65)",
                           "position": { "left": 2, "top": 2 }
                         },
                         {
@@ -81,7 +84,7 @@
                               "text": "=clock_ampm",
                               "size": 24,
                               "weight": "medium",
-                              "color": "rgba(0, 0, 0, 0.5)",
+                              "color": "rgba(0, 0, 0, 0.65)",
                               "position": { "left": 1, "top": 1 }
                             },
                             {
@@ -102,9 +105,15 @@
                   ]
                 },
                 {
-                  "type": "column",
-                  "align": "center",
+                  "type": "stack",
                   "children": [
+                    {
+                      "type": "text",
+                      "text": "=condition_text",
+                      "size": 18,
+                      "color": "rgba(0, 0, 0, 0.65)",
+                      "position": { "left": 1, "top": 1 }
+                    },
                     {
                       "type": "text",
                       "text": "=condition_text",
@@ -116,6 +125,13 @@
               ]
             }
           ]
+        },
+        {
+          "type": "box",
+          "fill": "transparent",
+          "radius": "=size.radius",
+          "border": "skin.border",
+          "border_width": 1
         }
       ]
     },
@@ -188,7 +204,7 @@
                   "children": [
                     {
                       "type": "text",
-                      "text": "=state(config.uv_sensor) ?? '--'",
+                      "text": "=uv_text",
                       "size": 18,
                       "weight": "bold"
                     },
