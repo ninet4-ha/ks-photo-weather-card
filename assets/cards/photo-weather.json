@@ -82,7 +82,8 @@
                               "text": "=clock_time",
                               "size": 48,
                               "weight": "bold",
-                              "color": "#FFFFFF"
+                              "color": "#FFFFFF",
+                              "position": { "left": 0, "top": 0 }
                             }
                           ]
                         },
@@ -105,7 +106,8 @@
                                   "text": "=clock_ampm",
                                   "size": 24,
                                   "weight": "medium",
-                                  "color": "#FFFFFF"
+                                  "color": "#FFFFFF",
+                                  "position": { "left": 0, "top": 0 }
                                 }
                               ]
                             },
@@ -119,13 +121,11 @@
                     },
                     {
                       "type": "stack",
-                      "align": "center",
                       "children": [
                         {
                           "type": "text",
                           "text": "=condition_text",
                           "size": 18,
-                          "align": "center",
                           "color": "rgba(0, 0, 0, 0.65)",
                           "position": { "left": 1, "top": 1 }
                         },
@@ -133,8 +133,8 @@
                           "type": "text",
                           "text": "=condition_text",
                           "size": 18,
-                          "align": "center",
-                          "color": "rgba(255, 255, 255, 0.95)"
+                          "color": "rgba(255, 255, 255, 0.95)",
+                          "position": { "left": 0, "top": 0 }
                         }
                       ]
                     }
@@ -170,26 +170,10 @@
                       "justify": "center",
                       "children": [
                         {
-                          "type": "stack",
-                          "align": "center",
-                          "children": [
-                            {
-                              "type": "text",
-                              "text": "=entity.attributes.apparent_temperature != null ? round(entity.attributes.apparent_temperature) + ' °F' : '--'",
-                              "size": 18,
-                              "weight": "bold",
-                              "align": "center",
-                              "color": "rgba(0, 0, 0, 0.55)",
-                              "position": { "left": 1, "top": 1 }
-                            },
-                            {
-                              "type": "text",
-                              "text": "=entity.attributes.apparent_temperature != null ? round(entity.attributes.apparent_temperature) + ' °F' : '--'",
-                              "size": 18,
-                              "weight": "bold",
-                              "align": "center"
-                            }
-                          ]
+                          "type": "text",
+                          "text": "=entity.attributes.apparent_temperature != null ? round(entity.attributes.apparent_temperature) + ' °F' : '--'",
+                          "size": 18,
+                          "weight": "bold"
                         },
                         { "type": "text", "text": "Feels Like", "size": 12, "color": "skin.muted" }
                       ]
@@ -207,26 +191,10 @@
                       "justify": "center",
                       "children": [
                         {
-                          "type": "stack",
-                          "align": "center",
-                          "children": [
-                            {
-                              "type": "text",
-                              "text": "=entity.attributes.humidity != null ? round(entity.attributes.humidity) + '%' : '--'",
-                              "size": 18,
-                              "weight": "bold",
-                              "align": "center",
-                              "color": "rgba(0, 0, 0, 0.55)",
-                              "position": { "left": 1, "top": 1 }
-                            },
-                            {
-                              "type": "text",
-                              "text": "=entity.attributes.humidity != null ? round(entity.attributes.humidity) + '%' : '--'",
-                              "size": 18,
-                              "weight": "bold",
-                              "align": "center"
-                            }
-                          ]
+                          "type": "text",
+                          "text": "=entity.attributes.humidity != null ? round(entity.attributes.humidity) + '%' : '--'",
+                          "size": 18,
+                          "weight": "bold"
                         },
                         { "type": "text", "text": "Humidity", "size": 12, "color": "skin.muted" }
                       ]
@@ -244,26 +212,10 @@
                       "justify": "center",
                       "children": [
                         {
-                          "type": "stack",
-                          "align": "center",
-                          "children": [
-                            {
-                              "type": "text",
-                              "text": "=uv_text",
-                              "size": 18,
-                              "weight": "bold",
-                              "align": "center",
-                              "color": "rgba(0, 0, 0, 0.55)",
-                              "position": { "left": 1, "top": 1 }
-                            },
-                            {
-                              "type": "text",
-                              "text": "=uv_text",
-                              "size": 18,
-                              "weight": "bold",
-                              "align": "center"
-                            }
-                          ]
+                          "type": "text",
+                          "text": "=uv_text",
+                          "size": 18,
+                          "weight": "bold"
                         },
                         { "type": "text", "text": "UV Index", "size": 12, "color": "skin.muted" }
                       ]
@@ -288,26 +240,10 @@
                       "justify": "center",
                       "children": [
                         {
-                          "type": "stack",
-                          "align": "center",
-                          "children": [
-                            {
-                              "type": "text",
-                              "text": "=entity.attributes.wind_speed != null ? round(entity.attributes.wind_speed) + ' mph' : '--'",
-                              "size": 18,
-                              "weight": "bold",
-                              "align": "center",
-                              "color": "rgba(0, 0, 0, 0.55)",
-                              "position": { "left": 1, "top": 1 }
-                            },
-                            {
-                              "type": "text",
-                              "text": "=entity.attributes.wind_speed != null ? round(entity.attributes.wind_speed) + ' mph' : '--'",
-                              "size": 18,
-                              "weight": "bold",
-                              "align": "center"
-                            }
-                          ]
+                          "type": "text",
+                          "text": "=entity.attributes.wind_speed != null ? round(entity.attributes.wind_speed) + ' mph' : '--'",
+                          "size": 18,
+                          "weight": "bold"
                         },
                         { "type": "text", "text": "Wind", "size": 12, "color": "skin.muted" }
                       ]
@@ -325,26 +261,10 @@
                       "justify": "center",
                       "children": [
                         {
-                          "type": "stack",
-                          "align": "center",
-                          "children": [
-                            {
-                              "type": "text",
-                              "text": "=entity.attributes.visibility != null ? round(entity.attributes.visibility, 1) + ' mi' : '--'",
-                              "size": 18,
-                              "weight": "bold",
-                              "align": "center",
-                              "color": "rgba(0, 0, 0, 0.55)",
-                              "position": { "left": 1, "top": 1 }
-                            },
-                            {
-                              "type": "text",
-                              "text": "=entity.attributes.visibility != null ? round(entity.attributes.visibility, 1) + ' mi' : '--'",
-                              "size": 18,
-                              "weight": "bold",
-                              "align": "center"
-                            }
-                          ]
+                          "type": "text",
+                          "text": "=entity.attributes.visibility != null ? round(entity.attributes.visibility, 1) + ' mi' : '--'",
+                          "size": 18,
+                          "weight": "bold"
                         },
                         { "type": "text", "text": "Visibility", "size": 12, "color": "skin.muted" }
                       ]
@@ -362,26 +282,10 @@
                       "justify": "center",
                       "children": [
                         {
-                          "type": "stack",
-                          "align": "center",
-                          "children": [
-                            {
-                              "type": "text",
-                              "text": "=entity.attributes.dew_point != null ? round(entity.attributes.dew_point) + ' °F' : '--'",
-                              "size": 18,
-                              "weight": "bold",
-                              "align": "center",
-                              "color": "rgba(0, 0, 0, 0.55)",
-                              "position": { "left": 1, "top": 1 }
-                            },
-                            {
-                              "type": "text",
-                              "text": "=entity.attributes.dew_point != null ? round(entity.attributes.dew_point) + ' °F' : '--'",
-                              "size": 18,
-                              "weight": "bold",
-                              "align": "center"
-                            }
-                          ]
+                          "type": "text",
+                          "text": "=entity.attributes.dew_point != null ? round(entity.attributes.dew_point) + ' °F' : '--'",
+                          "size": 18,
+                          "weight": "bold"
                         },
                         { "type": "text", "text": "Dew Point", "size": 12, "color": "skin.muted" }
                       ]
