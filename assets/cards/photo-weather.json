@@ -17,7 +17,7 @@
       "children": [
         {
           "type": "image",
-          "src": "='/local/weather/bg/' + weather_slug + '.jpg'",
+          "path": "='/local/weather/bg/' + weather_slug + '.jpg'",
           "fit": "cover"
         },
         {
@@ -30,7 +30,7 @@
               "align": "center",
               "child": {
                 "type": "image",
-                "src": "='/local/weather/penguin/' + weather_slug + '.png'",
+                "path": "='/local/weather/penguin/' + weather_slug + '.png'",
                 "fit": "contain"
               }
             },
