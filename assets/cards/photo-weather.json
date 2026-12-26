@@ -67,28 +67,33 @@
                       ]
                     },
                     {
-                      "type": "box",
-                      "padding": { "bottom": 24 },
-                      "child": {
-                        "type": "stack",
-                        "children": [
-                          {
-                            "type": "text",
-                            "text": "=clock_ampm",
-                            "size": 24,
-                            "weight": "medium",
-                            "color": "rgba(0, 0, 0, 0.5)",
-                            "position": { "left": 1, "top": 1 }
-                          },
-                          {
-                            "type": "text",
-                            "text": "=clock_ampm",
-                            "size": 24,
-                            "weight": "medium",
-                            "color": "#FFFFFF"
-                          }
-                        ]
-                      }
+                      "type": "column",
+                      "children": [
+                        {
+                          "type": "stack",
+                          "children": [
+                            {
+                              "type": "text",
+                              "text": "=clock_ampm",
+                              "size": 24,
+                              "weight": "medium",
+                              "color": "rgba(0, 0, 0, 0.5)",
+                              "position": { "left": 1, "top": 1 }
+                            },
+                            {
+                              "type": "text",
+                              "text": "=clock_ampm",
+                              "size": 24,
+                              "weight": "medium",
+                              "color": "#FFFFFF"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "spacer",
+                          "size": 8
+                        }
+                      ]
                     }
                   ]
                 },
