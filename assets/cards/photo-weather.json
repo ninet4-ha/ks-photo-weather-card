@@ -56,89 +56,52 @@
                   }
                 },
                 {
-                  "type": "column",
+                  "type": "box",
                   "flex": 1,
-                  "align": "center",
-                  "justify": "center",
-                  "children": [
-                    {
-                      "type": "row",
-                      "align": "end",
-                      "gap": 6,
-                      "children": [
-                        {
-                          "type": "stack",
-                          "children": [
-                            {
-                              "type": "text",
-                              "text": "=clock_time",
-                              "size": 48,
-                              "weight": "bold",
-                              "color": "rgba(0, 0, 0, 0.65)",
-                              "position": { "left": 2, "top": 2 }
-                            },
-                            {
-                              "type": "text",
-                              "text": "=clock_time",
-                              "size": 48,
-                              "weight": "bold",
-                              "color": "#FFFFFF",
-                              "position": { "left": 0, "top": 0 }
-                            }
-                          ]
-                        },
-                        {
-                          "type": "column",
-                          "children": [
-                            {
-                              "type": "stack",
-                              "children": [
-                                {
-                                  "type": "text",
-                                  "text": "=clock_ampm",
-                                  "size": 24,
-                                  "weight": "medium",
-                                  "color": "rgba(0, 0, 0, 0.65)",
-                                  "position": { "left": 1, "top": 1 }
-                                },
-                                {
-                                  "type": "text",
-                                  "text": "=clock_ampm",
-                                  "size": 24,
-                                  "weight": "medium",
-                                  "color": "#FFFFFF",
-                                  "position": { "left": 0, "top": 0 }
-                                }
-                              ]
-                            },
-                            {
-                              "type": "spacer",
-                              "size": 8
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "type": "stack",
-                      "children": [
-                        {
-                          "type": "text",
-                          "text": "=condition_text",
-                          "size": 18,
-                          "color": "rgba(0, 0, 0, 0.65)",
-                          "position": { "left": 1, "top": 1 }
-                        },
-                        {
-                          "type": "text",
-                          "text": "=condition_text",
-                          "size": 18,
-                          "color": "rgba(255, 255, 255, 0.95)",
-                          "position": { "left": 0, "top": 0 }
-                        }
-                      ]
-                    }
-                  ]
+                  "fill": "rgba(0, 0, 0, 0.42)",
+                  "radius": 12,
+                  "padding": 10,
+                  "child": {
+                    "type": "column",
+                    "fill": true,
+                    "align": "center",
+                    "justify": "center",
+                    "children": [
+                      {
+                        "type": "row",
+                        "align": "end",
+                        "gap": 6,
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "=clock_time",
+                            "size": 48,
+                            "weight": "bold",
+                            "color": "#FFFFFF"
+                          },
+                          {
+                            "type": "column",
+                            "children": [
+                              {
+                                "type": "text",
+                                "text": "=clock_ampm",
+                                "size": 24,
+                                "weight": "medium",
+                                "color": "#FFFFFF"
+                              },
+                              { "type": "spacer", "size": 8 }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": "=condition_text",
+                        "size": 18,
+                        "color": "rgba(255, 255, 255, 0.95)"
+                      }
+                    ]
+                  }
                 }
               ]
             }
