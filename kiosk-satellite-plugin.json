@@ -3,7 +3,7 @@
   "apiVersion": 1,
   "id": "photo-weather-card",
   "name": "Photo Weather Card",
-  "version": "0.2.15",
+  "version": "0.2.12",
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.10",
   "description": "Dynamic photo weather card with local clock, weather hero background, penguin character, and 3x2 weather metrics grid.",
@@ -17,11 +17,9 @@
       {
         "key": "photo-weather",
         "name": "Photo Weather",
-        "description": "50/50 weather hero banner with local clock and 6-tile weather metrics grid.",
+        "description": "Weather hero banner with clock and 6-tile metrics grid.",
         "icon": "mdi:weather-partly-cloudy",
-        "template": "cards/photo-weather.json",
-        "columns": 12,
-        "rows": 5
+        "template": "cards/photo-weather.json"
       }
     ]
   }
