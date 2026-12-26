@@ -2,12 +2,14 @@
   "type": "column",
   "fill": true,
   "let": {
-    "w_code": "=num(state('sensor.openweathermap_weather_code')) ?? 800",
+    "base_url": "=config.ha_url ?? 'http://homeassistant.local:8123'",
+    "w_code": "=num(state(config.code_sensor)) ?? 800",
     "is_night": "=state('sun.sun') == 'below_horizon'",
     "weather_slug": "=w_code >= 200 && w_code < 300 ? 'thunderstorm' : (w_code >= 300 && w_code < 600 ? 'rain' : (w_code >= 600 && w_code < 700 ? 'snow' : (w_code >= 700 && w_code < 800 ? 'fog' : (w_code == 800 ? (is_night ? 'clear-night' : 'clear-day') : ((w_code == 801 || w_code == 802) ? (is_night ? 'partly-cloudy-night' : 'partly-cloudy-day') : 'cloudy')))))",
     "clock_time": "=(now.hour % 12 == 0 ? 12 : now.hour % 12) + ':' + pad(now.minute, 2)",
     "clock_ampm": "=now.hour >= 12 ? 'PM' : 'AM'",
-    "condition_text": "=text('weather.openweathercard') + ' • ' + round(attr('weather.openweathercard', 'temperature')) + '°'"
+    "temp_now": "=entity.attributes.temperature",
+    "condition_text": "=(entity.text ?? entity.state ?? 'Weather') + ' • ' + (temp_now != null ? round(temp_now) + '°' : '--')"
   },
   "children": [
     {
@@ -16,7 +18,7 @@
       "children": [
         {
           "type": "image",
-          "src": "='/local/weather/bg/' + weather_slug + '.jpg'",
+          "src": "=base_url + '/local/weather/bg/' + weather_slug + '.jpg'",
           "fit": "cover"
         },
         {
@@ -29,7 +31,7 @@
               "align": "center",
               "child": {
                 "type": "image",
-                "src": "='/local/weather/penguin/' + weather_slug + '.png'",
+                "src": "=base_url + '/local/weather/penguin/' + weather_slug + '.png'",
                 "fit": "contain"
               }
             },
@@ -137,7 +139,7 @@
                   "children": [
                     {
                       "type": "text",
-                      "text": "=round(attr('weather.openweathercard', 'apparent_temperature')) + ' ' + attr('weather.openweathercard', 'temperature_unit')",
+                      "text": "=entity.attributes.apparent_temperature != null ? round(entity.attributes.apparent_temperature) + ' °F' : '--'",
                       "size": 18,
                       "weight": "bold"
                     },
@@ -158,7 +160,7 @@
                   "children": [
                     {
                       "type": "text",
-                      "text": "=round(attr('weather.openweathercard', 'humidity')) + '%'",
+                      "text": "=entity.attributes.humidity != null ? round(entity.attributes.humidity) + '%' : '--'",
                       "size": 18,
                       "weight": "bold"
                     },
@@ -179,7 +181,7 @@
                   "children": [
                     {
                       "type": "text",
-                      "text": "=state('sensor.openweathermap_uv_index')",
+                      "text": "=state(config.uv_sensor) ?? '--'",
                       "size": 18,
                       "weight": "bold"
                     },
@@ -207,7 +209,7 @@
                   "children": [
                     {
                       "type": "text",
-                      "text": "=round(attr('weather.openweathercard', 'wind_speed')) + ' ' + attr('weather.openweathercard', 'wind_speed_unit')",
+                      "text": "=entity.attributes.wind_speed != null ? round(entity.attributes.wind_speed) + ' mph' : '--'",
                       "size": 18,
                       "weight": "bold"
                     },
@@ -228,7 +230,7 @@
                   "children": [
                     {
                       "type": "text",
-                      "text": "=round(attr('weather.openweathercard', 'visibility'), 1) + ' ' + attr('weather.openweathercard', 'visibility_unit')",
+                      "text": "=entity.attributes.visibility != null ? round(entity.attributes.visibility, 1) + ' mi' : '--'",
                       "size": 18,
                       "weight": "bold"
                     },
@@ -249,7 +251,7 @@
                   "children": [
                     {
                       "type": "text",
-                      "text": "=round(attr('weather.openweathercard', 'dew_point')) + ' ' + attr('weather.openweathercard', 'temperature_unit')",
+                      "text": "=entity.attributes.dew_point != null ? round(entity.attributes.dew_point) + ' °F' : '--'",
                       "size": 18,
                       "weight": "bold"
                     },
