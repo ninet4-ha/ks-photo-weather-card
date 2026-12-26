@@ -3,10 +3,8 @@
   "apiVersion": 1,
   "id": "photo-weather-card",
   "name": "Photo Weather Card",
-  "version": "0.2.12",
-  "minAndroidSdk": 24,
-  "minAppVersion": "2026.12.10",
-  "entryClass": "me.jxl.kiosk.plugins.photoweather.PhotoWeatherPlugin",
+  "version": "0.2.13",
+  "minAppVersion": "2026.12.3",
   "description": "Dynamic photo weather card with local Flutter clock, weather hero background, penguin character, and 3x2 weather metrics grid.",
   "author": "bapesupreme",
   "license": "MIT",
@@ -24,7 +22,7 @@
         "template": "cards/photo-weather.json",
         "size": {
           "columns": 12,
-          "rows": 4
+          "rows": 5
         }
       }
     ]
