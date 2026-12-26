@@ -43,7 +43,7 @@
                     "fill": true,
                     "align": "center",
                     "children": [
-                      { "type": "spacer", "flex": 2 },
+                      { "type": "spacer", "flex": 5 },
                       {
                         "type": "image",
                         "src": "=base_url + '/local/weather/penguin/' + weather_slug + '.png'",
