@@ -16,14 +16,16 @@
           "fill": true,
           "children": [
             {
-              "type": "box",
+              "type": "stack",
               "flex": 1,
               "align": "center",
-              "child": {
-                "type": "image",
-                "src": "=state('sensor.openweathermap_weather_code') == '800' ? '/local/weather/penguin/clear-day.png' : '/local/weather/penguin/cloudy.png'",
-                "fit": "contain"
-              }
+              "children": [
+                {
+                  "type": "image",
+                  "src": "=state('sensor.openweathermap_weather_code') == '800' ? '/local/weather/penguin/clear-day.png' : '/local/weather/penguin/cloudy.png'",
+                  "fit": "contain"
+                }
+              ]
             },
             {
               "type": "column",
@@ -62,7 +64,7 @@
                           "type": "text",
                           "text": "{{ now().strftime('%p') }}",
                           "size": 24,
-                          "weight": "medium",
+                          "weight": "normal",
                           "color": "#80000000",
                           "padding": [1, 0, 0, 1]
                         },
@@ -70,7 +72,7 @@
                           "type": "text",
                           "text": "{{ now().strftime('%p') }}",
                           "size": 24,
-                          "weight": "medium",
+                          "weight": "normal",
                           "color": "#FFFFFF"
                         }
                       ]
