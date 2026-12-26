@@ -68,7 +68,7 @@
                     },
                     {
                       "type": "box",
-                      "padding": { "bottom": 6 },
+                      "padding": { "bottom": 24 },
                       "child": {
                         "type": "stack",
                         "children": [
