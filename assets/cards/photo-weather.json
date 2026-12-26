@@ -2,7 +2,6 @@
   "type": "column",
   "fill": true,
   "let": {
-    "base_url": "=config.ha_url ?? 'http://homeassistant.local:8123'",
     "w_code": "=num(state(config.code_sensor)) ?? 800",
     "is_night": "=state('sun.sun') == 'below_horizon'",
     "weather_slug": "=w_code >= 200 && w_code < 300 ? 'thunderstorm' : (w_code >= 300 && w_code < 600 ? 'rain' : (w_code >= 600 && w_code < 700 ? 'snow' : (w_code >= 700 && w_code < 800 ? 'fog' : (w_code == 800 ? (is_night ? 'clear-night' : 'clear-day') : ((w_code == 801 || w_code == 802) ? (is_night ? 'partly-cloudy-night' : 'partly-cloudy-day') : 'cloudy')))))",
@@ -18,7 +17,7 @@
       "children": [
         {
           "type": "image",
-          "url": "=base_url + '/local/weather/bg/' + weather_slug + '.jpg'",
+          "src": "='/local/weather/bg/' + weather_slug + '.jpg'",
           "fit": "cover"
         },
         {
@@ -31,7 +30,7 @@
               "align": "center",
               "child": {
                 "type": "image",
-                "url": "=base_url + '/local/weather/penguin/' + weather_slug + '.png'",
+                "src": "='/local/weather/penguin/' + weather_slug + '.png'",
                 "fit": "contain"
               }
             },
