@@ -39,11 +39,20 @@
                   "flex": 2,
                   "align": "center",
                   "child": {
-                    "type": "image",
-                    "src": "=base_url + '/local/weather/penguin/' + weather_slug + '.png'",
-                    "width": 120,
-                    "height": 120,
-                    "fit": "contain"
+                    "type": "column",
+                    "fill": true,
+                    "align": "center",
+                    "children": [
+                      { "type": "spacer", "flex": 2 },
+                      {
+                        "type": "image",
+                        "src": "=base_url + '/local/weather/penguin/' + weather_slug + '.png'",
+                        "width": 120,
+                        "height": 120,
+                        "fit": "contain"
+                      },
+                      { "type": "spacer", "flex": 1 }
+                    ]
                   }
                 },
                 {
