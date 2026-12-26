@@ -291,7 +291,7 @@
       "fill": "transparent",
       "radius": "=size.radius",
       "border": "skin.border",
-      "border_width": 1
+      "border_width": 3
     }
   ]
 }
