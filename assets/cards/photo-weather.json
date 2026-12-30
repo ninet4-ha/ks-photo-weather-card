@@ -6,7 +6,13 @@
     "base_url": "=slice(raw_url, -1) == '/' ? slice(raw_url, 0, -1) : raw_url",
     "w_code": "=num(state(config.code_sensor)) ?? 800",
     "is_night": "=state('sun.sun') == 'below_horizon'",
+    "is_dusk": "=!is_night && (now.hour >= 16 && now.hour <= 19)",
+    "is_dawn": "=!is_night && (now.hour >= 5 && now.hour <= 7)",
+    "time_slug": "=is_night ? 'night' : ((is_dusk || is_dawn) ? 'sunset' : 'day')",
     "weather_slug": "=w_code >= 200 && w_code < 300 ? 'thunderstorm' : (w_code >= 300 && w_code < 600 ? 'rain' : (w_code >= 600 && w_code < 700 ? 'snow' : (w_code >= 700 && w_code < 800 ? 'fog' : (w_code == 800 ? (is_night ? 'clear-night' : 'clear-day') : ((w_code == 801 || w_code == 802) ? (is_night ? 'partly-cloudy-night' : 'partly-cloudy-day') : 'cloudy')))))",
+    "has_rain": "=w_code >= 300 && w_code < 600",
+    "has_snow": "=w_code >= 600 && w_code < 700",
+    "has_fog": "=w_code >= 700 && w_code < 800",
     "clock_time": "=(now.hour % 12 == 0 ? 12 : now.hour % 12) + ':' + pad(now.minute, 2)",
     "clock_ampm": "=now.hour >= 12 ? 'PM' : 'AM'",
     "temp_now": "=entity.attributes.temperature",
@@ -25,10 +31,63 @@
           "children": [
             {
               "type": "image",
-              "src": "=base_url + '/local/weather/bg/' + weather_slug + '.jpg'",
-              "width": 600,
-              "height": 200,
+              "src": "=base_url + '/local/weather/layers/sky-' + time_slug + '.jpg'",
+              "width": 620,
+              "height": 170,
               "fit": "cover"
+            },
+            {
+              "type": "box",
+              "visible": "=is_dusk || is_dawn",
+              "fill": {
+                "gradient": {
+                  "type": "linear",
+                  "colors": ["rgba(255, 135, 65, 0.22)", "rgba(42, 30, 82, 0.35)"],
+                  "x1": 0,
+                  "y1": 0,
+                  "x2": 0,
+                  "y2": 170
+                }
+              }
+            },
+            {
+              "type": "box",
+              "visible": "=is_night",
+              "fill": "rgba(10, 18, 42, 0.35)"
+            },
+            {
+              "type": "image",
+              "src": "=base_url + '/local/weather/layers/fg-clearing.png'",
+              "width": 620,
+              "height": 170,
+              "fit": "cover"
+            },
+            {
+              "type": "image",
+              "visible": "=has_fog",
+              "src": "=base_url + '/local/weather/layers/fx-fog.png'",
+              "width": 620,
+              "height": 170,
+              "fit": "cover",
+              "opacity": 0.65
+            },
+            {
+              "type": "image",
+              "visible": "=has_rain",
+              "src": "=base_url + '/local/weather/layers/fx-rain.png'",
+              "width": 620,
+              "height": 170,
+              "fit": "cover",
+              "opacity": 0.75
+            },
+            {
+              "type": "image",
+              "visible": "=has_snow",
+              "src": "=base_url + '/local/weather/layers/fx-snow.png'",
+              "width": 620,
+              "height": 170,
+              "fit": "cover",
+              "opacity": 0.8
             },
             {
               "type": "row",
