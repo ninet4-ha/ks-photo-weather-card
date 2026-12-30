@@ -31,7 +31,14 @@
           "children": [
             {
               "type": "image",
-              "src": "=base_url + '/local/weather/layers/sky-' + time_slug + '.jpg'",
+              "src": "=base_url + '/local/weather/layers/sky-' + time_slug + '.webp'",
+              "width": 620,
+              "height": 170,
+              "fit": "cover"
+            },
+            {
+              "type": "image",
+              "src": "=base_url + '/local/weather/layers/bg-rainier.webp'",
               "width": 620,
               "height": 170,
               "fit": "cover"
@@ -42,7 +49,7 @@
               "fill": {
                 "gradient": {
                   "type": "linear",
-                  "colors": ["rgba(255, 135, 65, 0.22)", "rgba(42, 30, 82, 0.35)"],
+                  "colors": ["rgba(255, 135, 65, 0.18)", "rgba(48, 28, 42, 0.30)"],
                   "x1": 0,
                   "y1": 0,
                   "x2": 0,
@@ -53,14 +60,33 @@
             {
               "type": "box",
               "visible": "=is_night",
-              "fill": "rgba(10, 18, 42, 0.35)"
+              "fill": "rgba(10, 18, 38, 0.45)"
             },
             {
               "type": "image",
-              "src": "=base_url + '/local/weather/layers/fg-clearing.png'",
+              "src": "=base_url + '/local/weather/layers/fg-clearing.webp'",
               "width": 620,
               "height": 170,
               "fit": "cover"
+            },
+            {
+              "type": "box",
+              "visible": "=is_dusk || is_dawn",
+              "fill": {
+                "gradient": {
+                  "type": "linear",
+                  "colors": ["rgba(255, 135, 65, 0.08)", "rgba(48, 28, 42, 0.14)"],
+                  "x1": 0,
+                  "y1": 0,
+                  "x2": 0,
+                  "y2": 170
+                }
+              }
+            },
+            {
+              "type": "box",
+              "visible": "=is_night",
+              "fill": "rgba(10, 18, 38, 0.22)"
             },
             {
               "type": "image",
