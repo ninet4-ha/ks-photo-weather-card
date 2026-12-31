@@ -91,7 +91,7 @@
             {
               "type": "image",
               "visible": "=has_fog",
-              "src": "=base_url + '/local/weather/layers/fx-fog.png'",
+              "src": "=base_url + '/local/weather/layers/fx-fog.webp'",
               "width": 620,
               "height": 170,
               "fit": "cover",
@@ -109,7 +109,7 @@
             {
               "type": "image",
               "visible": "=has_snow",
-              "src": "=base_url + '/local/weather/layers/fx-snow.png'",
+              "src": "=base_url + '/local/weather/layers/fx-snow.webp'",
               "width": 620,
               "height": 170,
               "fit": "cover",
