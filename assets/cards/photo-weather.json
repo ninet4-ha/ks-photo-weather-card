@@ -100,7 +100,7 @@
             {
               "type": "image",
               "visible": "=has_rain",
-              "src": "=base_url + '/local/weather/layers/fx-rain.png'",
+              "src": "=base_url + '/local/weather/layers/fx-rain.webp'",
               "width": 620,
               "height": 170,
               "fit": "cover",
